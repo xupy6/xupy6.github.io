@@ -1,6 +1,6 @@
 # xupy6.github.io
 
-xupy6 的 GitHub Pages 个人主页。
+xupy6 的 GitHub Pages 个人主页与简历。
 
 访问地址：
 
@@ -10,9 +10,10 @@ xupy6 的 GitHub Pages 个人主页。
 
 这是一个纯静态站点，不依赖 Node、Vite 或构建流程。修改以下文件后直接提交并推送即可自动更新：
 
-- `index.html`：页面内容
-- `styles.css`：视觉样式
-- `script.js`：导航高亮等轻量交互
+- `index.html`：简历式主页内容
+- `home.css`：简历主页的视觉样式
+- `home.js`：滚动显现与导航高亮
+- `styles.css` / `script.js`：博客页面沿用的旧样式与交互
 - `blog.html` / `blog.js`：博客页面与 Markdown 渲染
 - `blogs/*.md`：博客文章
 - `projects/autofin/`：从 GitHub 仓库 `xupy6/AutoFin` 的 Flask 前端模板同步出的静态托管副本
