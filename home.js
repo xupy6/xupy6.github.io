@@ -27,3 +27,12 @@ if ('IntersectionObserver' in window && sections.length) {
   }, { rootMargin: '-20% 0px -65% 0px' })
   sections.forEach(section => navObserver.observe(section))
 }
+
+// On mobile, prefer the QQ app deep link; desktop keeps the web QQ fallback.
+const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
+document.querySelectorAll('a[data-qq]').forEach(link => {
+  if (isMobile) {
+    link.href = `mqqwpa://im/chat?chat_type=wpa&uin=${link.dataset.qq}&version=1&src_type=web&web_src=xupy6.github.io`
+    link.removeAttribute('target')
+  }
+})
