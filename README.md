@@ -12,8 +12,23 @@ xupy6 的 GitHub Pages 个人主页与简历。
 
 - `index.html`：简历式主页内容
 - `home.css`：简历主页的视觉样式
-- `home.js`：滚动显现与导航高亮
+- `home.js`：GitHub 仓库自动获取、每日一图、音乐播放与导航高亮
+- `data/repos.json`：GitHub API 限流时使用的公开仓库快照
+- `music/1–3.mp3`、`music/tracks.json`：本地音乐播放器曲目
 - `styles.css` / `script.js`：博客页面沿用的旧样式与交互
+
+## 主页外部数据
+
+- 项目列表：优先请求 GitHub 公开 API；失败时读取 `data/repos.json` 快照。
+- 每日一图：`api.xygeng.cn/bing/`；失败时回退到 Bing 图片或本地 SVG。
+- 热力图：`ghchart.rshah.org`。
+- 音乐：优先读取 `music/tracks.json`，音频文件在 `music/` 目录。
+
+更新仓库快照：
+
+```bash
+gh api 'users/xupy6/repos?per_page=100' --jq '[.[] | {name,full_name,html_url,description,language,stargazers_count,pushed_at,fork,archived,topics}]' > data/repos.json
+```
 - `blog.html` / `blog.js`：博客页面与 Markdown 渲染
 - `blogs/*.md`：博客文章
 - `projects/autofin/`：从 GitHub 仓库 `xupy6/AutoFin` 的 Flask 前端模板同步出的静态托管副本

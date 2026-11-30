@@ -61,12 +61,30 @@
       <path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
       <rect x="7" y="14" width="10" height="7" fill="none" stroke="currentColor" stroke-width="1.6"/>
     </symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24">
+      <path d="M12 22c4 0 7-2.7 7-6.5 0-2.6-1.5-5.2-4.5-7.5.2 2-1 3.5-2.3 4.1.2-3.3-1.2-6.5-3.7-9.1.1 4.5-3.5 6.2-3.5 11 0 4.9 3 8 7 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-android" viewBox="0 0 24 24">
+      <path d="M7 10a5 5 0 0 1 10 0v6H7v-6ZM9 7 7.5 4M15 7l1.5-3M9 16v5M15 16v5M4 11v6M20 11v6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M9 11h.01M15 11h.01" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5v-13Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5h2.5v14H8zM13.5 5H16v14h-2.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5v14M18 6 9 12l9 6V6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5v14M6 6l9 6-9 6V6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
   </svg>
 
   <div class="page">
     <aside class="rail" aria-label="Profile">
       <div class="rail-top">
-        <a class="monogram" href="#top" aria-label="Back to top">X6</a>
+        <a class="avatar-link" href="https://github.com/xupy6" target="_blank" rel="noreferrer" aria-label="xupy6 on GitHub">
+          <img src="https://github.com/xupy6.png?size=160" alt="xupy6 GitHub avatar" width="56" height="56" loading="eager" onerror="this.style.display='none';this.parentElement.classList.add('is-fallback')" />
+          <span class="avatar-fallback">X6</span>
+        </a>
         <p class="rail-kicker">RESUME / 2026</p>
       </div>
 
@@ -83,11 +101,35 @@
         <a href="#work"><span>01</span>Selected Work</a>
         <a href="#education"><span>02</span>Education</a>
         <a href="#stack"><span>03</span>Toolkit</a>
-        <a href="#contact"><span>04</span>Contact</a>
-        <a href="./blog.html"><span>05</span>Blog</a>
+        <a href="#links"><span>04</span>Quick Access</a>
+        <a href="#contact"><span>05</span>Contact</a>
+        <a href="./blog.html"><span>06</span>Blog</a>
       </nav>
 
+      <section class="music-player" id="musicPlayer" aria-label="Local music player">
+        <div class="music-head"><span>LOCAL ARCHIVE</span><span id="musicIndex">01 / 03</span></div>
+        <div class="music-body">
+          <div class="music-disc" id="musicDisc" aria-hidden="true"><span>X6</span></div>
+          <div class="music-copy">
+            <strong id="musicTitle">晴天</strong>
+            <small id="musicMeta">LOCAL / MP3</small>
+          </div>
+        </div>
+        <button class="music-track" id="musicSeek" type="button" aria-label="播放进度"><span id="musicProgress"></span></button>
+        <div class="music-controls">
+          <button type="button" id="musicPrev" aria-label="上一首"><svg class="icon"><use href="#i-prev"/></svg></button>
+          <button type="button" class="music-play" id="musicToggle" aria-label="播放"><svg class="icon" id="musicIcon"><use href="#i-play"/></svg></button>
+          <button type="button" id="musicNext" aria-label="下一首"><svg class="icon"><use href="#i-next"/></svg></button>
+          <span class="music-time" id="musicTime">00:00</span>
+        </div>
+        <audio id="musicAudio" preload="metadata"></audio>
+      </section>
+
       <div class="rail-bottom">
+        <a class="rail-heatmap" href="https://github.com/xupy6" target="_blank" rel="noreferrer" aria-label="xupy6 GitHub contribution graph">
+          <span class="heatmap-label"><span>CONTRIBUTIONS</span><span>@xupy6</span></span>
+          <img src="https://ghchart.rshah.org/a33a2b/xupy6" alt="xupy6 GitHub contribution heatmap" loading="lazy" onerror="this.closest('.rail-heatmap').style.display='none'" />
+        </a>
         <div class="status"><i></i>Building now</div>
         <div class="rail-icons">
           <a href="https://github.com/xupy6" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
@@ -118,13 +160,24 @@
         </div>
       </header>
 
+      <figure class="daily" data-reveal>
+        <div class="daily-media">
+          <img id="dailyImage" src="https://cn.bing.com/th?id=OHR.QuiraingSkye_ZH-CN0793055710_1920x1080.jpg&amp;rf=LaDigue_1920x1080.jpg&amp;pid=hp" alt="每日一图：Bing 壁纸" loading="eager" referrerpolicy="no-referrer" />
+          <span class="daily-stamp">DAILY FRAME</span>
+        </div>
+        <figcaption>
+          <span id="dailyTitle">每日一图 · Daily Frame</span>
+          <span id="dailyDate">BING / 2026</span>
+        </figcaption>
+      </figure>
+
       <section id="work" class="section" data-reveal>
         <div class="section-head">
           <div><span class="section-num">01</span><h2>Selected Work</h2></div>
-          <p>每个项目都可以直接进入 GitHub 仓库。</p>
+          <p><span id="repoStatus">SYNCING GITHUB...</span><br />每个项目都可以直接进入 GitHub 仓库。</p>
         </div>
 
-        <div class="project-grid">
+        <div class="project-grid" id="repoGrid">
           <a class="project project-featured" href="https://github.com/xupy6/anxun-video-security" target="_blank" rel="noreferrer">
             <div class="project-top">
               <span class="project-icon"><svg class="icon"><use href="#i-shield"/></svg></span>
@@ -241,8 +294,47 @@
         </div>
       </section>
 
+      <section id="links" class="section" data-reveal>
+        <div class="section-head">
+          <div><span class="section-num">04</span><h2>Quick Access</h2></div>
+          <p>常看的社区、论坛与工具，集中放在这里。</p>
+        </div>
+        <div class="quick-grid">
+          <a class="quick-link" href="https://linux.do/" target="_blank" rel="noreferrer">
+            <span class="quick-icon"><svg class="icon"><use href="#i-terminal"/></svg></span>
+            <span><strong>LINUX DO</strong><small>社区 / 技术讨论</small></span>
+            <svg class="icon quick-arrow"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="quick-link" href="https://yaohuo.me/" target="_blank" rel="noreferrer">
+            <span class="quick-icon"><svg class="icon"><use href="#i-flame"/></svg></span>
+            <span><strong>妖火论坛</strong><small>社区 / 资源交流</small></span>
+            <svg class="icon quick-arrow"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="quick-link" href="https://www.coolapk.com/" target="_blank" rel="noreferrer">
+            <span class="quick-icon"><svg class="icon"><use href="#i-android"/></svg></span>
+            <span><strong>酷安</strong><small>Android / 应用社区</small></span>
+            <svg class="icon quick-arrow"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="quick-link" href="https://github.com/xupy6" target="_blank" rel="noreferrer">
+            <span class="quick-icon"><svg class="icon"><use href="#i-github"/></svg></span>
+            <span><strong>GitHub</strong><small>代码 / 开源项目</small></span>
+            <svg class="icon quick-arrow"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="quick-link" href="./blog.html">
+            <span class="quick-icon"><svg class="icon"><use href="#i-book"/></svg></span>
+            <span><strong>Blog</strong><small>笔记 / 长文</small></span>
+            <svg class="icon quick-arrow"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="quick-link" href="https://xupy.top" target="_blank" rel="noreferrer">
+            <span class="quick-icon"><svg class="icon"><use href="#i-globe"/></svg></span>
+            <span><strong>xupy.top</strong><small>主站 / 入口</small></span>
+            <svg class="icon quick-arrow"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </section>
+
       <section id="contact" class="contact-section" data-reveal>
-        <p class="eyebrow">04 / CONTACT</p>
+        <p class="eyebrow">05 / CONTACT</p>
         <h2>有项目、想法，<br />或者只是想聊聊？</h2>
         <p class="contact-lead">欢迎通过邮件、GitHub 或 QQ 联系。项目合作、Agent / RAG 应用、前端与全栈实现都可以聊。</p>
         <div class="contact-grid">
