@@ -3,13 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="xupy6 的简历主页：CS student、Agent / LLM / Full-stack，关注本地优先的 AI 产品与可交互应用。" />
+  <meta name="description" content="404 的简历主页：CS student、Agent / LLM / Full-stack，关注本地优先的 AI 产品与可交互应用。" />
   <meta name="theme-color" content="#171915" />
-  <meta property="og:title" content="xupy6 — Resume" />
+  <meta property="og:title" content="404 — Resume" />
   <meta property="og:description" content="CS student · Agent / LLM / Full-stack. Building local-first AI products." />
   <meta property="og:type" content="website" />
-  <title>xupy6 — Resume</title>
+  <title>404 — Resume</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23171915'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='monospace' font-size='26' fill='%23f2efe7'%3Ex%3C/text%3E%3C/svg%3E" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('xupy-theme');
+        if (saved) document.documentElement.dataset.theme = saved;
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="./home.css" />
 </head>
 <body>
@@ -85,11 +93,19 @@
     </symbol>
   </svg>
 
+  <div class="theme-switcher" aria-label="界面配色">
+    <span class="theme-label">PALETTE</span>
+    <button class="theme-dot" type="button" data-theme="paper" style="--dot:#a33a2b;--dot-bg:#f2efe7" aria-label="纸白朱砂" title="纸白朱砂"></button>
+    <button class="theme-dot" type="button" data-theme="jade" style="--dot:#2f6b53;--dot-bg:#e7eee7" aria-label="竹青" title="竹青"></button>
+    <button class="theme-dot" type="button" data-theme="indigo" style="--dot:#3e5f8a;--dot-bg:#e9edf4" aria-label="靛蓝" title="靛蓝"></button>
+    <button class="theme-dot" type="button" data-theme="clay" style="--dot:#a05a32;--dot-bg:#f2e9df" aria-label="赭石" title="赭石"></button>
+  </div>
+
   <div class="page">
     <aside class="rail" aria-label="Profile">
       <div class="rail-top">
-        <a class="avatar-link" href="https://github.com/xupy6" target="_blank" rel="noreferrer" aria-label="xupy6 on GitHub">
-          <img src="https://github.com/xupy6.png?size=160" alt="xupy6 GitHub avatar" width="56" height="56" loading="eager" onerror="this.style.display='none';this.parentElement.classList.add('is-fallback')" />
+        <a class="avatar-link" href="https://github.com/xupy6" target="_blank" rel="noreferrer" aria-label="404 on GitHub">
+          <img src="https://github.com/xupy6.png?size=160" alt="404 GitHub avatar" width="56" height="56" loading="eager" onerror="this.style.display='none';this.parentElement.classList.add('is-fallback')" />
           <span class="avatar-fallback">x</span>
         </a>
         <p class="rail-kicker">RESUME / 2026</p>
@@ -97,7 +113,7 @@
 
       <div class="rail-intro">
         <p class="rail-eyebrow">CS STUDENT · AGENT / LLM / FULL-STACK</p>
-        <h1>xupy6</h1>
+        <h1>404</h1>
         <p class="handle">CS student / builder</p>
         <p class="rail-bio">
           做本地优先的 AI 产品：把 Agent、RAG 和视觉模型拆进真实可用、可解释的界面里。
@@ -105,16 +121,16 @@
       </div>
 
       <nav class="rail-nav" aria-label="Sections">
-        <a href="#work"><span>01</span>Selected Work</a>
-        <a href="#education"><span>02</span>Education</a>
-        <a href="#stack"><span>03</span>Toolkit</a>
-        <a href="#links"><span>04</span>Quick Access</a>
-        <a href="#contact"><span>05</span>Contact</a>
+        <a href="#education"><span>01</span>Education</a>
+        <a href="#stack"><span>02</span>Toolkit</a>
+        <a href="#links"><span>03</span>Quick Access</a>
+        <a href="#contact"><span>04</span>Contact</a>
+        <a href="#work"><span>05</span>Selected Work</a>
         <a href="./blog.html"><span>06</span>Blog</a>
       </nav>
 
       <section class="music-player" id="musicPlayer" aria-label="Local music player">
-        <div class="music-head"><span>LOCAL ARCHIVE</span><span id="musicIndex">01 / 03</span></div>
+        <div class="music-head"><span id="musicSource">LOCAL ARCHIVE</span><span id="musicIndex">01 / 03</span></div>
         <div class="music-body">
           <div class="music-disc" id="musicDisc" aria-hidden="true"><span></span></div>
           <div class="music-copy">
@@ -150,7 +166,7 @@
     <main id="top">
       <div class="first-screen">
       <header class="hero" data-reveal>
-        <p class="eyebrow">HELLO, I AM <span class="accent">XUPY6</span></p>
+        <p class="eyebrow">HELLO, I AM <span class="accent">404</span></p>
         <h2>把模型能力<br />做进真实产品。</h2>
         <p class="hero-lead">
           计算机科学与技术本科在读。关注 Agent 编排、RAG、LLM 工程化与全栈产品，
@@ -178,9 +194,153 @@
       </figure>
       </div>
 
+      <section id="education" class="section split-section" data-reveal>
+        <div class="section-head">
+          <div><span class="section-num">01</span><h2>Education & Focus</h2></div>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <span class="timeline-date">NOW</span>
+            <div>
+              <h3>计算机科学与技术 · 本科在读</h3>
+              <p>持续投入 Agent 编排、LLM 应用工程、RAG 与全栈产品实现。以项目为学习单位，从需求、界面到部署完整走通。</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-date">FOCUS</span>
+            <div>
+              <h3>Agent / LLM 应用工程</h3>
+              <p>多 Agent 工作流、工具调用、检索增强、结构化输出与兜底策略；关注模型能力如何进入真实业务流程，而不是停留在演示。</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <span class="timeline-date">CRAFT</span>
+            <div>
+              <h3>界面与工程化</h3>
+              <p>Vue / React / Vite / Tailwind，FastAPI / Flask / Node，Docker / Nginx / SQLite。偏好本地优先、可解释、克制的产品设计。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="stack" class="section" data-reveal>
+        <div class="section-head">
+          <div><span class="section-num">02</span><h2>Toolkit</h2></div>
+        </div>
+        <div class="toolkit">
+          <article class="tool-group">
+            <div class="tool-head"><h3>Languages</h3><span>01</span></div>
+            <p class="tool-line">Python · TypeScript · JavaScript · C · HTML / CSS</p>
+            <ul class="tool-notes">
+              <li>Python 用于 Agent 服务、数据处理与模型调用</li>
+              <li>TypeScript / JavaScript 用于 Vue、React 与 Node 工具</li>
+              <li>C 用于操作系统与底层课程实验</li>
+            </ul>
+          </article>
+          <article class="tool-group">
+            <div class="tool-head"><h3>Agent / LLM</h3><span>02</span></div>
+            <p class="tool-line">LangGraph · LangChain · RAG · Tool Calling · Structured Output</p>
+            <ul class="tool-notes">
+              <li>把多步分析拆成可恢复的节点与工具调用</li>
+              <li>做过检索、重排、上下文压缩与失败降级</li>
+              <li>把检索、重排、上下文压缩与失败降级写进流程</li>
+            </ul>
+          </article>
+          <article class="tool-group">
+            <div class="tool-head"><h3>AI / Data</h3><span>03</span></div>
+            <p class="tool-line">PyTorch · OpenCV · OCR · ASR · Pandas · NumPy · 可视化</p>
+            <ul class="tool-notes">
+              <li>端侧目标检测与视频帧处理，关注低延迟与可解释</li>
+              <li>OCR、清洗、特征聚合与关系指标</li>
+              <li>数据：清洗、统计、图表与可解释结果</li>
+            </ul>
+          </article>
+          <article class="tool-group">
+            <div class="tool-head"><h3>Web / Infra</h3><span>04</span></div>
+            <p class="tool-line">Vue 3 · React · Vite · FastAPI · Node · WebSocket · Docker</p>
+            <ul class="tool-notes">
+              <li>Vue 3 运营台 + Node 静态服务 + WebSocket</li>
+              <li>Android WebView 容器与用户脚本注入</li>
+              <li>部署：Nginx、Docker Compose、SQLite、GitHub Pages</li>
+            </ul>
+          </article>
+          <div class="tool-current">
+            <span>CURRENTLY EXPLORING</span>
+            <p>本地优先 AI · 端侧推理 · Agent 评测与记忆 · 更克制的交互</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="links" class="section" data-reveal>
+        <div class="section-head">
+          <div><span class="section-num">03</span><h2>Quick Access</h2></div>
+          <p>常看的社区、论坛与工具，集中放在这里。</p>
+        </div>
+        <div class="quick-grid">
+          <a class="quick-link" href="https://linux.do/" target="_blank" rel="noreferrer">
+            <span class="quick-icon"><svg class="icon"><use href="#i-terminal"/></svg></span>
+            <span><strong>LINUX DO</strong><small>社区 / 技术讨论</small></span>
+            <svg class="icon quick-arrow"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="quick-link" href="https://segmentfault.com/" target="_blank" rel="noreferrer">
+            <span class="quick-icon"><svg class="icon"><use href="#i-code"/></svg></span>
+            <span><strong>SegmentFault</strong><small>技术问答 / 开发者社区</small></span>
+            <svg class="icon quick-arrow"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="quick-link" href="https://www.coolapk.com/" target="_blank" rel="noreferrer">
+            <span class="quick-icon"><svg class="icon"><use href="#i-android"/></svg></span>
+            <span><strong>酷安</strong><small>Android / 应用社区</small></span>
+            <svg class="icon quick-arrow"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="quick-link" href="https://www.v2ex.com/" target="_blank" rel="noreferrer">
+            <span class="quick-icon"><svg class="icon"><use href="#i-forum"/></svg></span>
+            <span><strong>V2EX</strong><small>技术 / 创意 / 社区</small></span>
+            <svg class="icon quick-arrow"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="quick-link" href="https://juejin.cn/" target="_blank" rel="noreferrer">
+            <span class="quick-icon"><svg class="icon"><use href="#i-code"/></svg></span>
+            <span><strong>掘金</strong><small>开发者 / 技术文章</small></span>
+            <svg class="icon quick-arrow"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="quick-link" href="https://news.ycombinator.com/" target="_blank" rel="noreferrer">
+            <span class="quick-icon"><svg class="icon"><use href="#i-globe"/></svg></span>
+            <span><strong>Hacker News</strong><small>全球技术 / 创业</small></span>
+            <svg class="icon quick-arrow"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <section id="contact" class="contact-section" data-reveal>
+        <p class="eyebrow">04 / CONTACT</p>
+        <h2>有项目、想法，<br />或者只是想聊聊？</h2>
+        <p class="contact-lead">欢迎通过邮件、GitHub 或 QQ 联系。项目合作、Agent / RAG 应用、前端与全栈实现都可以聊。</p>
+        <div class="contact-grid">
+          <a class="contact-link" href="mailto:xupy666@gmail.com">
+            <span class="contact-icon"><svg class="icon"><use href="#i-mail"/></svg></span>
+            <span><small>EMAIL</small><strong>xupy666@gmail.com</strong></span>
+            <svg class="icon contact-arrow"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="contact-link" href="https://github.com/xupy6" target="_blank" rel="noreferrer">
+            <span class="contact-icon"><svg class="icon"><use href="#i-github"/></svg></span>
+            <span><small>GITHUB</small><strong>github.com/xupy6</strong></span>
+            <svg class="icon contact-arrow"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="contact-link" href="https://xupy.top" target="_blank" rel="noreferrer">
+            <span class="contact-icon"><svg class="icon"><use href="#i-globe"/></svg></span>
+            <span><small>WEBSITE</small><strong>xupy.top</strong></span>
+            <svg class="icon contact-arrow"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="contact-link" href="https://wpa.qq.com/msgrd?v=3&uin=2788637607&site=qq&menu=yes" data-qq="2788637607" target="_blank" rel="noreferrer">
+            <span class="contact-icon"><svg class="icon"><use href="#i-qq"/></svg></span>
+            <span><small>QQ</small><strong>2788637607</strong></span>
+            <svg class="icon contact-arrow"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </section>
+
       <section id="work" class="section" data-reveal>
         <div class="section-head">
-          <div><span class="section-num">01</span><h2>Selected Work</h2></div>
+          <div><span class="section-num">05</span><h2>Selected Work</h2></div>
           <p><span id="repoStatus">SYNCING GITHUB...</span><br />每个项目都可以直接进入 GitHub 仓库。</p>
         </div>
 
@@ -259,153 +419,8 @@
         </div>
       </section>
 
-      <section id="education" class="section split-section" data-reveal>
-        <div class="section-head">
-          <div><span class="section-num">02</span><h2>Education & Focus</h2></div>
-        </div>
-        <div class="timeline">
-          <article class="timeline-item">
-            <span class="timeline-date">NOW</span>
-            <div>
-              <h3>计算机科学与技术 · 本科在读</h3>
-              <p>持续投入 Agent 编排、LLM 应用工程、RAG 与全栈产品实现。以项目为学习单位，从需求、界面到部署完整走通。</p>
-            </div>
-          </article>
-          <article class="timeline-item">
-            <span class="timeline-date">FOCUS</span>
-            <div>
-              <h3>Agent / LLM 应用工程</h3>
-              <p>多 Agent 工作流、工具调用、检索增强、结构化输出与兜底策略；关注模型能力如何进入真实业务流程，而不是停留在演示。</p>
-            </div>
-          </article>
-          <article class="timeline-item">
-            <span class="timeline-date">CRAFT</span>
-            <div>
-              <h3>界面与工程化</h3>
-              <p>Vue / React / Vite / Tailwind，FastAPI / Flask / Node，Docker / Nginx / SQLite。偏好本地优先、可解释、克制的产品设计。</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="stack" class="section" data-reveal>
-        <div class="section-head">
-          <div><span class="section-num">03</span><h2>Toolkit</h2></div>
-          <p>按使用场景分组，而不是堆图标墙。</p>
-        </div>
-        <div class="toolkit">
-          <article class="tool-group">
-            <div class="tool-head"><h3>Languages</h3><span>01</span></div>
-            <p class="tool-line">Python · TypeScript · JavaScript · C · HTML / CSS</p>
-            <ul class="tool-notes">
-              <li>Python 用于 Agent 服务、数据处理与模型调用</li>
-              <li>TypeScript / JavaScript 用于 Vue、React 与 Node 工具</li>
-              <li>C 用于操作系统与底层课程实验</li>
-            </ul>
-          </article>
-          <article class="tool-group">
-            <div class="tool-head"><h3>Agent / LLM</h3><span>02</span></div>
-            <p class="tool-line">LangGraph · LangChain · RAG · Tool Calling · Structured Output</p>
-            <ul class="tool-notes">
-              <li>把多步分析拆成可恢复的节点与工具调用</li>
-              <li>做过检索、重排、上下文压缩与失败降级</li>
-              <li>在 Relation Slice / AutoFin 中落地多 Agent 流程</li>
-            </ul>
-          </article>
-          <article class="tool-group">
-            <div class="tool-head"><h3>AI / Data</h3><span>03</span></div>
-            <p class="tool-line">PyTorch · OpenCV · OCR · ASR · Pandas · NumPy · 可视化</p>
-            <ul class="tool-notes">
-              <li>安巡：MediaPipe 端侧目标检测与视频帧处理</li>
-              <li>聊天记录：OCR、清洗、特征聚合与关系指标</li>
-              <li>数据：清洗、统计、图表与可解释结果</li>
-            </ul>
-          </article>
-          <article class="tool-group">
-            <div class="tool-head"><h3>Web / Infra</h3><span>04</span></div>
-            <p class="tool-line">Vue 3 · React · Vite · FastAPI · Node · WebSocket · Docker</p>
-            <ul class="tool-notes">
-              <li>安巡：Vue 3 运营台 + Node 静态服务 + WebSocket</li>
-              <li>Vela：Android WebView 容器与用户脚本注入</li>
-              <li>部署：Nginx、Docker Compose、SQLite、GitHub Pages</li>
-            </ul>
-          </article>
-          <div class="tool-current">
-            <span>CURRENTLY EXPLORING</span>
-            <p>本地优先 AI · 端侧推理 · Agent 评测与记忆 · 更克制的交互</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="links" class="section" data-reveal>
-        <div class="section-head">
-          <div><span class="section-num">04</span><h2>Quick Access</h2></div>
-          <p>常看的社区、论坛与工具，集中放在这里。</p>
-        </div>
-        <div class="quick-grid">
-          <a class="quick-link" href="https://linux.do/" target="_blank" rel="noreferrer">
-            <span class="quick-icon"><svg class="icon"><use href="#i-terminal"/></svg></span>
-            <span><strong>LINUX DO</strong><small>社区 / 技术讨论</small></span>
-            <svg class="icon quick-arrow"><use href="#i-arrow"/></svg>
-          </a>
-          <a class="quick-link" href="https://yaohuo.me/" target="_blank" rel="noreferrer">
-            <span class="quick-icon"><svg class="icon"><use href="#i-flame"/></svg></span>
-            <span><strong>妖火论坛</strong><small>社区 / 资源交流</small></span>
-            <svg class="icon quick-arrow"><use href="#i-arrow"/></svg>
-          </a>
-          <a class="quick-link" href="https://www.coolapk.com/" target="_blank" rel="noreferrer">
-            <span class="quick-icon"><svg class="icon"><use href="#i-android"/></svg></span>
-            <span><strong>酷安</strong><small>Android / 应用社区</small></span>
-            <svg class="icon quick-arrow"><use href="#i-arrow"/></svg>
-          </a>
-          <a class="quick-link" href="https://www.v2ex.com/" target="_blank" rel="noreferrer">
-            <span class="quick-icon"><svg class="icon"><use href="#i-forum"/></svg></span>
-            <span><strong>V2EX</strong><small>技术 / 创意 / 社区</small></span>
-            <svg class="icon quick-arrow"><use href="#i-arrow"/></svg>
-          </a>
-          <a class="quick-link" href="https://juejin.cn/" target="_blank" rel="noreferrer">
-            <span class="quick-icon"><svg class="icon"><use href="#i-code"/></svg></span>
-            <span><strong>掘金</strong><small>开发者 / 技术文章</small></span>
-            <svg class="icon quick-arrow"><use href="#i-arrow"/></svg>
-          </a>
-          <a class="quick-link" href="https://news.ycombinator.com/" target="_blank" rel="noreferrer">
-            <span class="quick-icon"><svg class="icon"><use href="#i-globe"/></svg></span>
-            <span><strong>Hacker News</strong><small>全球技术 / 创业</small></span>
-            <svg class="icon quick-arrow"><use href="#i-arrow"/></svg>
-          </a>
-        </div>
-      </section>
-
-      <section id="contact" class="contact-section" data-reveal>
-        <p class="eyebrow">05 / CONTACT</p>
-        <h2>有项目、想法，<br />或者只是想聊聊？</h2>
-        <p class="contact-lead">欢迎通过邮件、GitHub 或 QQ 联系。项目合作、Agent / RAG 应用、前端与全栈实现都可以聊。</p>
-        <div class="contact-grid">
-          <a class="contact-link" href="mailto:xupy666@gmail.com">
-            <span class="contact-icon"><svg class="icon"><use href="#i-mail"/></svg></span>
-            <span><small>EMAIL</small><strong>xupy666@gmail.com</strong></span>
-            <svg class="icon contact-arrow"><use href="#i-arrow"/></svg>
-          </a>
-          <a class="contact-link" href="https://github.com/xupy6" target="_blank" rel="noreferrer">
-            <span class="contact-icon"><svg class="icon"><use href="#i-github"/></svg></span>
-            <span><small>GITHUB</small><strong>github.com/xupy6</strong></span>
-            <svg class="icon contact-arrow"><use href="#i-arrow"/></svg>
-          </a>
-          <a class="contact-link" href="https://xupy.top" target="_blank" rel="noreferrer">
-            <span class="contact-icon"><svg class="icon"><use href="#i-globe"/></svg></span>
-            <span><small>WEBSITE</small><strong>xupy.top</strong></span>
-            <svg class="icon contact-arrow"><use href="#i-arrow"/></svg>
-          </a>
-          <a class="contact-link" href="https://wpa.qq.com/msgrd?v=3&uin=2788637607&site=qq&menu=yes" data-qq="2788637607" target="_blank" rel="noreferrer">
-            <span class="contact-icon"><svg class="icon"><use href="#i-qq"/></svg></span>
-            <span><small>QQ</small><strong>2788637607</strong></span>
-            <svg class="icon contact-arrow"><use href="#i-arrow"/></svg>
-          </a>
-        </div>
-      </section>
-
       <footer class="footer">
-        <span>© <span id="year">2026</span> xupy6</span>
+        <span>© <span id="year">2026</span> 404</span>
         <span>Built with patience. Hosted on GitHub Pages.</span>
         <a href="#top">Back to top ↑</a>
       </footer>

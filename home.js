@@ -191,6 +191,7 @@ const musicIcon = document.getElementById('musicIcon')
 const musicTitle = document.getElementById('musicTitle')
 const musicMeta = document.getElementById('musicMeta')
 const musicIndex = document.getElementById('musicIndex')
+const musicSource = document.getElementById('musicSource')
 const musicProgress = document.getElementById('musicProgress')
 const musicSeek = document.getElementById('musicSeek')
 const musicTime = document.getElementById('musicTime')
@@ -218,7 +219,7 @@ function setTrack(index, autoplay = false) {
   musicAudio.src = track.src
   musicAudio.load()
   if (musicTitle) musicTitle.textContent = track.title
-  if (musicMeta) musicMeta.textContent = 'LOCAL / MP3 · ' + pad(trackIndex + 1)
+  if (musicMeta) musicMeta.textContent = (track.source === 'online' ? 'ONLINE / METING' : 'LOCAL / MP3') + ' · ' + pad(trackIndex + 1)
   if (musicIndex) musicIndex.textContent = pad(trackIndex + 1) + ' / ' + pad(tracks.length)
   if (musicProgress) musicProgress.style.width = '0%'
   if (musicTime) musicTime.textContent = '00:00'
@@ -247,15 +248,36 @@ function toggleMusic() {
 if (musicAudio) {
   musicAudio.volume = 0.7
   setTrack(0, false)
-  fetch('./music/tracks.json', { cache: 'no-cache' })
-    .then(response => response.ok ? response.json() : Promise.reject(new Error('tracks')))
-    .then(data => {
+  async function loadTracks() {
+    try {
+      const response = await fetch('https://api.injahow.cn/meting/?type=playlist&id=3778678', { cache: 'no-cache' })
+      if (!response.ok) throw new Error('meting ' + response.status)
+      const data = await response.json()
+      const online = (Array.isArray(data) ? data : [])
+        .filter(track => track && track.name && track.url)
+        .slice(0, 6)
+        .map(track => ({ title: track.name, artist: track.artist || '', src: track.url, source: 'online', cover: track.pic || '' }))
+      if (online.length) {
+        tracks = online
+        if (musicSource) musicSource.textContent = 'ONLINE / METING'
+        setTrack(0, false)
+        return
+      }
+    } catch (error) {
+      // local archive remains the fallback
+    }
+    try {
+      const response = await fetch('./music/tracks.json', { cache: 'no-cache' })
+      if (!response.ok) throw new Error('tracks')
+      const data = await response.json()
       if (Array.isArray(data) && data.length) {
         tracks = data.filter(track => track && track.title && track.src)
+        if (musicSource) musicSource.textContent = 'LOCAL ARCHIVE'
         setTrack(0, false)
       }
-    })
-    .catch(() => {})
+    } catch (error) {}
+  }
+  loadTracks()
   musicAudio.addEventListener('timeupdate', () => {
     if (!musicAudio.duration) return
     const ratio = Math.min(100, (musicAudio.currentTime / musicAudio.duration) * 100)
@@ -300,3 +322,18 @@ async function loadContributions() {
   contributionMap.setAttribute('aria-label', `xupy6 最近一年 GitHub 贡献 ${total} 次`)
 }
 loadContributions()
+
+/* ---------- palette switcher ---------- */
+const themeDots = [...document.querySelectorAll('.theme-dot')]
+const savedTheme = (() => { try { return localStorage.getItem('xupy-theme') } catch { return null } })()
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme
+  themeDots.forEach(dot => {
+    const active = dot.dataset.theme === theme
+    dot.classList.toggle('is-active', active)
+    dot.setAttribute('aria-pressed', String(active))
+  })
+  try { localStorage.setItem('xupy-theme', theme) } catch {}
+}
+applyTheme(savedTheme || document.documentElement.dataset.theme || 'paper')
+themeDots.forEach(dot => dot.addEventListener('click', () => applyTheme(dot.dataset.theme)))
