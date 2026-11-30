@@ -274,3 +274,29 @@ if (musicSeek) musicSeek.addEventListener('click', event => {
   const rect = musicSeek.getBoundingClientRect()
   musicAudio.currentTime = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)) * musicAudio.duration
 })
+
+/* ---------- minimal GitHub contribution frame ---------- */
+const contributionMap = document.getElementById('contributionMap')
+async function loadContributions() {
+  if (!contributionMap) return
+  let payload = null
+  try {
+    const response = await fetch('https://github-contributions-api.jogruber.de/v4/xupy6?y=last')
+    if (!response.ok) throw new Error('contributions ' + response.status)
+    payload = await response.json()
+  } catch (error) {
+    try {
+      const fallback = await fetch('./data/contributions.json', { cache: 'no-cache' })
+      if (fallback.ok) payload = await fallback.json()
+    } catch {}
+  }
+  const rows = payload && Array.isArray(payload.contributions) ? payload.contributions : []
+  if (!rows.length) { return }
+  contributionMap.innerHTML = rows.map(day => {
+    const level = Math.max(0, Math.min(4, Number(day.level) || 0))
+    return `<span class="heat-cell level-${level}" title="${escapeHtml(day.date)} · ${Number(day.count) || 0} contributions"></span>`
+  }).join('')
+  const total = payload.total?.lastYear ?? rows.reduce((sum, day) => sum + (Number(day.count) || 0), 0)
+  contributionMap.setAttribute('aria-label', `xupy6 最近一年 GitHub 贡献 ${total} 次`)
+}
+loadContributions()
