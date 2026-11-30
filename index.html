@@ -9,7 +9,7 @@
   <meta property="og:description" content="CS student · Agent / LLM / Full-stack. Building local-first AI products." />
   <meta property="og:type" content="website" />
   <title>xupy6 — Resume</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23171915'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='monospace' font-size='26' fill='%23f2efe7'%3EX6%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23171915'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='monospace' font-size='26' fill='%23f2efe7'%3Ex%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./home.css" />
 </head>
 <body>
@@ -72,6 +72,13 @@
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5h2.5v14H8zM13.5 5H16v14h-2.5z" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5v14M18 6 9 12l9 6V6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5v14M6 6l9 6-9 6V6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24">
+      <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13 4l-2 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-forum" viewBox="0 0 24 24">
+      <path d="M4 5h16v10H8l-4 4V5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M8 9h8M8 12h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
     <symbol id="i-book" viewBox="0 0 24 24">
       <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
       <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7h8M8 10h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
@@ -83,7 +90,7 @@
       <div class="rail-top">
         <a class="avatar-link" href="https://github.com/xupy6" target="_blank" rel="noreferrer" aria-label="xupy6 on GitHub">
           <img src="https://github.com/xupy6.png?size=160" alt="xupy6 GitHub avatar" width="56" height="56" loading="eager" onerror="this.style.display='none';this.parentElement.classList.add('is-fallback')" />
-          <span class="avatar-fallback">X6</span>
+          <span class="avatar-fallback">x</span>
         </a>
         <p class="rail-kicker">RESUME / 2026</p>
       </div>
@@ -109,7 +116,7 @@
       <section class="music-player" id="musicPlayer" aria-label="Local music player">
         <div class="music-head"><span>LOCAL ARCHIVE</span><span id="musicIndex">01 / 03</span></div>
         <div class="music-body">
-          <div class="music-disc" id="musicDisc" aria-hidden="true"><span>X6</span></div>
+          <div class="music-disc" id="musicDisc" aria-hidden="true"><span></span></div>
           <div class="music-copy">
             <strong id="musicTitle">晴天</strong>
             <small id="musicMeta">LOCAL / MP3</small>
@@ -141,6 +148,7 @@
     </aside>
 
     <main id="top">
+      <div class="first-screen">
       <header class="hero" data-reveal>
         <p class="eyebrow">HELLO, I AM <span class="accent">XUPY6</span></p>
         <h2>把模型能力<br />做进真实产品。</h2>
@@ -149,12 +157,11 @@
           喜欢把复杂能力收进克制、可用的界面。
         </p>
         <div class="hero-actions">
-          <a class="btn btn-dark" href="#work">查看项目 <svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-dark" href="mailto:xupy666@gmail.com?subject=Hello%20xupy6">Contact <svg class="icon"><use href="#i-mail"/></svg></a>
           <a class="btn btn-line" href="https://github.com/xupy6" target="_blank" rel="noreferrer"><svg class="icon"><use href="#i-github"/></svg> GitHub</a>
         </div>
         <div class="hero-meta">
           <div><span class="meta-key">FOCUS</span><span>Agent · RAG · Edge AI</span></div>
-          <div><span class="meta-key">STACK</span><span>Vue / React / FastAPI / Node</span></div>
           <div><span class="meta-key">BASE</span><span>China · Remote-friendly</span></div>
         </div>
       </header>
@@ -169,6 +176,7 @@
           <span id="dailyDate">BING / 2026</span>
         </figcaption>
       </figure>
+      </div>
 
       <section id="work" class="section" data-reveal>
         <div class="section-head">
@@ -286,10 +294,46 @@
           <p>按使用场景分组，而不是堆图标墙。</p>
         </div>
         <div class="toolkit">
-          <div class="tool-group"><h3>Languages</h3><p>Python · JavaScript · TypeScript · C · HTML / CSS</p></div>
-          <div class="tool-group"><h3>Agent / LLM</h3><p>LangChain · LangGraph · LlamaIndex · Ollama · GraphRAG · Chroma · Function Calling</p></div>
-          <div class="tool-group"><h3>AI / Data</h3><p>PyTorch · OpenCV · OCR · ASR · NumPy · Pandas · Matplotlib</p></div>
-          <div class="tool-group"><h3>Web / Infra</h3><p>Vue · React · Vite · Tailwind · FastAPI · Flask · Node · Docker · Nginx · SQLite</p></div>
+          <article class="tool-group">
+            <div class="tool-head"><h3>Languages</h3><span>01</span></div>
+            <p class="tool-line">Python · TypeScript · JavaScript · C · HTML / CSS</p>
+            <ul class="tool-notes">
+              <li>Python 用于 Agent 服务、数据处理与模型调用</li>
+              <li>TypeScript / JavaScript 用于 Vue、React 与 Node 工具</li>
+              <li>C 用于操作系统与底层课程实验</li>
+            </ul>
+          </article>
+          <article class="tool-group">
+            <div class="tool-head"><h3>Agent / LLM</h3><span>02</span></div>
+            <p class="tool-line">LangGraph · LangChain · RAG · Tool Calling · Structured Output</p>
+            <ul class="tool-notes">
+              <li>把多步分析拆成可恢复的节点与工具调用</li>
+              <li>做过检索、重排、上下文压缩与失败降级</li>
+              <li>在 Relation Slice / AutoFin 中落地多 Agent 流程</li>
+            </ul>
+          </article>
+          <article class="tool-group">
+            <div class="tool-head"><h3>AI / Data</h3><span>03</span></div>
+            <p class="tool-line">PyTorch · OpenCV · OCR · ASR · Pandas · NumPy · 可视化</p>
+            <ul class="tool-notes">
+              <li>安巡：MediaPipe 端侧目标检测与视频帧处理</li>
+              <li>聊天记录：OCR、清洗、特征聚合与关系指标</li>
+              <li>数据：清洗、统计、图表与可解释结果</li>
+            </ul>
+          </article>
+          <article class="tool-group">
+            <div class="tool-head"><h3>Web / Infra</h3><span>04</span></div>
+            <p class="tool-line">Vue 3 · React · Vite · FastAPI · Node · WebSocket · Docker</p>
+            <ul class="tool-notes">
+              <li>安巡：Vue 3 运营台 + Node 静态服务 + WebSocket</li>
+              <li>Vela：Android WebView 容器与用户脚本注入</li>
+              <li>部署：Nginx、Docker Compose、SQLite、GitHub Pages</li>
+            </ul>
+          </article>
+          <div class="tool-current">
+            <span>CURRENTLY EXPLORING</span>
+            <p>本地优先 AI · 端侧推理 · Agent 评测与记忆 · 更克制的交互</p>
+          </div>
         </div>
       </section>
 
@@ -314,19 +358,19 @@
             <span><strong>酷安</strong><small>Android / 应用社区</small></span>
             <svg class="icon quick-arrow"><use href="#i-arrow"/></svg>
           </a>
-          <a class="quick-link" href="https://github.com/xupy6" target="_blank" rel="noreferrer">
-            <span class="quick-icon"><svg class="icon"><use href="#i-github"/></svg></span>
-            <span><strong>GitHub</strong><small>代码 / 开源项目</small></span>
+          <a class="quick-link" href="https://www.v2ex.com/" target="_blank" rel="noreferrer">
+            <span class="quick-icon"><svg class="icon"><use href="#i-forum"/></svg></span>
+            <span><strong>V2EX</strong><small>技术 / 创意 / 社区</small></span>
             <svg class="icon quick-arrow"><use href="#i-arrow"/></svg>
           </a>
-          <a class="quick-link" href="./blog.html">
-            <span class="quick-icon"><svg class="icon"><use href="#i-book"/></svg></span>
-            <span><strong>Blog</strong><small>笔记 / 长文</small></span>
+          <a class="quick-link" href="https://juejin.cn/" target="_blank" rel="noreferrer">
+            <span class="quick-icon"><svg class="icon"><use href="#i-code"/></svg></span>
+            <span><strong>掘金</strong><small>开发者 / 技术文章</small></span>
             <svg class="icon quick-arrow"><use href="#i-arrow"/></svg>
           </a>
-          <a class="quick-link" href="https://xupy.top" target="_blank" rel="noreferrer">
+          <a class="quick-link" href="https://news.ycombinator.com/" target="_blank" rel="noreferrer">
             <span class="quick-icon"><svg class="icon"><use href="#i-globe"/></svg></span>
-            <span><strong>xupy.top</strong><small>主站 / 入口</small></span>
+            <span><strong>Hacker News</strong><small>全球技术 / 创业</small></span>
             <svg class="icon quick-arrow"><use href="#i-arrow"/></svg>
           </a>
         </div>
