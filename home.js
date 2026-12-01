@@ -338,34 +338,42 @@ function applyTheme(theme) {
 applyTheme(savedTheme || document.documentElement.dataset.theme || 'paper')
 themeDots.forEach(dot => dot.addEventListener('click', () => applyTheme(dot.dataset.theme)))
 
-/* ---------- typewriter code demo: type, then click RUN ---------- */
+/* ---------- typewriter animation code: type, RUN to render ---------- */
 const lab = document.getElementById('lab')
 const codeType = document.getElementById('codeType')
-const codeOutput = document.getElementById('codeOutput')
+const canvas = document.getElementById('demoCanvas')
+const previewHud = document.getElementById('previewHud')
 const runDemoBtn = document.getElementById('runDemo')
 const runLabel = document.getElementById('runLabel')
 const codeCaret = document.querySelector('.code-caret')
 const terminal = document.querySelector('.terminal')
-const demoCode = `import { createAgent } from "./core/agent";
-
-const agent = createAgent({
-  tools: ["search", "read", "write"],
-  memory: "local-first"
-});
-
-const result = await agent.run(
-  "ship something useful"
-);`
-const demoOutput = `> run build
-✓ 3 tools registered
-✓ local memory attached
-→ result: shipped
-  0 bytes leave the device.`
-let demoTimer = null
+const demoCode = `const canvas = document.querySelector("#stage");
+const ctx = canvas.getContext("2d");
+const dots = Array.from({ length: 90 }, () => ({
+  x: Math.random() * canvas.width,
+  y: Math.random() * canvas.height,
+  vx: (Math.random() - .5) * .7,
+  vy: (Math.random() - .5) * .7
+}));
+function frame() {
+  ctx.fillStyle = "rgba(18,21,17,.16)";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  for (const dot of dots) {
+    dot.x = (dot.x + dot.vx + canvas.width) % canvas.width;
+    dot.y = (dot.y + dot.vy + canvas.height) % canvas.height;
+    ctx.fillStyle = "#c96a51";
+    ctx.fillRect(dot.x, dot.y, 2, 2);
+  }
+  requestAnimationFrame(frame);
+}
+frame();`
 let typingStarted = false
 let typingDone = false
-let outputRun = false
-let outputRunning = false
+let typingFrame = null
+let animFrame = null
+let dots = []
+let running = false
+let accent = '#a33a2b'
 
 function setRunButton(label, disabled, ready = false) {
   if (!runDemoBtn) return
@@ -383,16 +391,11 @@ function finishTyping() {
 }
 
 function startTyping(force = false) {
-  if (!codeType || !codeOutput) return
+  if (!codeType) return
   if (typingStarted && !force) return
   typingStarted = true
   typingDone = false
-  outputRun = false
-  outputRunning = false
-  if (demoTimer) clearTimeout(demoTimer)
-  codeOutput.innerHTML = ''
-  codeOutput.classList.remove('is-run')
-  terminal?.classList.remove('is-running')
+  if (typingFrame) cancelAnimationFrame(typingFrame)
   if (runDemoBtn) runDemoBtn.disabled = true
   setRunButton('TYPING…', true)
   if (codeCaret) codeCaret.style.display = 'inline-block'
@@ -401,65 +404,197 @@ function startTyping(force = false) {
     return
   }
   let index = 0
+  const started = performance.now()
   codeType.textContent = ''
-  const type = () => {
-    index += 1
-    codeType.textContent = demoCode.slice(0, index)
-    if (index < demoCode.length) {
-      demoTimer = setTimeout(type, 12)
-    } else {
-      demoTimer = setTimeout(finishTyping, 260)
+  const tick = now => {
+    const chars = Math.min(demoCode.length, Math.floor((now - started) / 8))
+    if (chars !== index) {
+      index = chars
+      codeType.textContent = demoCode.slice(0, index)
+    }
+    if (index < demoCode.length) typingFrame = requestAnimationFrame(tick)
+    else finishTyping()
+  }
+  typingFrame = requestAnimationFrame(tick)
+}
+
+function fitCanvas() {
+  if (!canvas) return
+  const rect = canvas.getBoundingClientRect()
+  const dpr = Math.min(window.devicePixelRatio || 1, 2)
+  canvas.width = Math.max(2, Math.round(rect.width * dpr))
+  canvas.height = Math.max(2, Math.round(rect.height * dpr))
+  const ctx = canvas.getContext('2d')
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+  return { ctx, w: rect.width, h: rect.height }
+}
+
+function initDots(w, h) {
+  dots = Array.from({ length: 90 }, () => ({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    vx: (Math.random() - .5) * .7,
+    vy: (Math.random() - .5) * .7
+  }))
+}
+
+function drawParticles(ctx, w, h, animate = true) {
+  const t = performance.now() / 1000
+  ctx.fillStyle = 'rgba(18,21,17,.16)'
+  ctx.fillRect(0, 0, w, h)
+  accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#a33a2b'
+  for (let i = 0; i < dots.length; i++) {
+    const a = dots[i]
+    if (animate) {
+      a.x = (a.x + a.vx + w) % w
+      a.y = (a.y + a.vy + h) % h
+    }
+    for (let j = i + 1; j < dots.length; j++) {
+      const b = dots[j]
+      const dx = a.x - b.x, dy = a.y - b.y
+      const d2 = dx * dx + dy * dy
+      if (d2 < 5200) {
+        ctx.globalAlpha = Math.max(0, .34 - Math.sqrt(d2) / 190)
+        ctx.strokeStyle = accent
+        ctx.lineWidth = .65
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke()
+      }
     }
   }
-  demoTimer = setTimeout(type, 120)
+  ctx.globalCompositeOperation = 'lighter'
+  for (let i = 0; i < dots.length; i++) {
+    const a = dots[i]
+    const size = 1.3 + (i % 4) * .45
+    ctx.globalAlpha = .85
+    ctx.shadowBlur = 8
+    ctx.shadowColor = accent
+    ctx.fillStyle = i % 7 === 0 ? accent : '#efc19a'
+    ctx.fillRect(a.x, a.y, size, size)
+  }
+  ctx.shadowBlur = 0
+  // slow scanline, like a live monitor
+  const scanX = (t * 58) % w
+  const scan = ctx.createLinearGradient(scanX - 2, 0, scanX + 34, 0)
+  scan.addColorStop(0, 'rgba(239,193,154,0)')
+  scan.addColorStop(.55, 'rgba(239,193,154,.11)')
+  scan.addColorStop(1, 'rgba(239,193,154,0)')
+  ctx.globalAlpha = 1
+  ctx.fillStyle = scan
+  ctx.fillRect(scanX - 2, 0, 36, h)
+  ctx.globalCompositeOperation = 'source-over'
+  ctx.globalAlpha = 1
 }
 
-function runOutput() {
-  if (!typingDone || !codeOutput || outputRunning) return
-  outputRunning = true
-  outputRun = true
-  codeOutput.innerHTML = ''
-  codeOutput.classList.add('is-run')
-  terminal?.classList.add('is-running')
-  setRunButton('RUNNING…', true)
-  const lines = demoOutput.split('\n')
-  lines.forEach((line, i) => {
-    setTimeout(() => {
-      const span = document.createElement('span')
-      let cls = 'output-line'
-      if (line.startsWith('✓')) cls += ' is-ok'
-      else if (line.startsWith('→')) cls += ' is-result'
-      else if (line.startsWith('  ')) cls += ' is-muted'
-      span.className = cls
-      span.textContent = line || ' '
-      codeOutput.appendChild(span)
-      if (i === lines.length - 1) {
-        setTimeout(() => {
-          outputRunning = false
-          terminal?.classList.remove('is-running')
-          setRunButton('RUN AGAIN', false, true)
-        }, 260)
-      }
-    }, i * 190)
-  })
+function startPreview() {
+  if (!canvas || !terminal) return
+  const fitted = fitCanvas()
+  if (!fitted) return
+  const { ctx, w, h } = fitted
+  initDots(w, h)
+  running = true
+  terminal.classList.add('is-running')
+  setRunButton('STOP', false, true)
+  if (previewHud) previewHud.textContent = 'PARTICLE FIELD / ' + dots.length + ' NODES'
+  ctx.fillStyle = '#121511'; ctx.fillRect(0, 0, w, h)
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    drawParticles(ctx, w, h, false)
+    running = false
+    setRunButton('RUN AGAIN', false, true)
+    return
+  }
+  const loop = () => {
+    if (!running) return
+    drawParticles(ctx, w, h, true)
+    animFrame = requestAnimationFrame(loop)
+  }
+  animFrame = requestAnimationFrame(loop)
 }
 
-if (lab && codeType) {
-  // Reliable auto-start: type once shortly after load, even before scrolling.
-  demoTimer = setTimeout(() => startTyping(), 500)
+function stopPreview() {
+  running = false
+  if (animFrame) cancelAnimationFrame(animFrame)
+  terminal?.classList.remove('is-running')
+  setRunButton('RUN AGAIN', false, true)
+}
+
+if (lab && codeType && canvas) {
+  // Start typing when the demo enters the viewport; keep a fallback timer.
+  let started = false
+  const startOnce = () => {
+    if (started) return
+    started = true
+    startTyping()
+  }
   if ('IntersectionObserver' in window) {
     const labObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          startTyping()
+          startOnce()
           labObserver.disconnect()
         }
       })
-    }, { threshold: 0.15 })
+    }, { threshold: 0.18 })
     labObserver.observe(lab)
   }
+  window.setTimeout(startOnce, 800)
   if (runDemoBtn) runDemoBtn.addEventListener('click', () => {
     if (!typingDone) return
-    runOutput()
+    if (running) stopPreview()
+    else startPreview()
+  })
+  window.addEventListener('resize', () => {
+    if (running) {
+      const fitted = fitCanvas()
+      if (fitted) {
+        const { ctx, w, h } = fitted
+        ctx.fillStyle = '#121511'; ctx.fillRect(0, 0, w, h)
+        initDots(w, h)
+      }
+    }
+  })
+}
+
+
+/* ---------- top scroll tool: choose an effect, jump to bottom ---------- */
+const scrollEffect = document.getElementById('scrollEffect')
+function scrollToBottom(mode) {
+  const root = document.documentElement
+  const target = Math.max(0, root.scrollHeight - window.innerHeight)
+  const previous = root.style.scrollBehavior
+  if (mode === 'instant') {
+    root.style.scrollBehavior = 'auto'
+    window.scrollTo(0, target)
+    root.style.scrollBehavior = previous
+    return
+  }
+  if (mode === 'fast') {
+    root.style.scrollBehavior = 'auto'
+    const from = window.scrollY
+    const delta = target - from
+    const started = performance.now()
+    const duration = 380
+    const tick = now => {
+      const p = Math.min(1, (now - started) / duration)
+      const eased = 1 - Math.pow(1 - p, 3)
+      window.scrollTo(0, from + delta * eased)
+      if (p < 1) requestAnimationFrame(tick)
+      else {
+        window.scrollTo(0, Math.max(0, document.documentElement.scrollHeight - window.innerHeight))
+        root.style.scrollBehavior = previous
+      }
+    }
+    requestAnimationFrame(tick)
+    return
+  }
+  root.style.scrollBehavior = 'smooth'
+  window.scrollTo({ top: target, behavior: 'smooth' })
+  window.setTimeout(() => { root.style.scrollBehavior = previous }, 700)
+}
+if (scrollEffect) {
+  scrollEffect.addEventListener('change', () => {
+    const mode = scrollEffect.value
+    if (!mode) return
+    scrollToBottom(mode)
+    window.setTimeout(() => { scrollEffect.value = '' }, 900)
   })
 }

@@ -93,6 +93,16 @@
     </symbol>
   </svg>
 
+  <div class="scroll-tool" aria-label="快速滚动工具">
+    <span class="scroll-label">JUMP</span>
+    <select id="scrollEffect" aria-label="选择滚动效果并快速到底部">
+      <option value="" selected disabled>SCROLL ↓</option>
+      <option value="smooth">SMOOTH</option>
+      <option value="fast">FAST</option>
+      <option value="instant">INSTANT</option>
+    </select>
+  </div>
+
   <div class="theme-switcher" aria-label="界面配色">
     <span class="theme-label">PALETTE</span>
     <button class="theme-dot" type="button" data-theme="paper" style="--dot:#a33a2b;--dot-bg:#f2efe7" aria-label="纸白朱砂" title="纸白朱砂"></button>
@@ -204,11 +214,14 @@
         </div>
         <div class="terminal">
           <div class="terminal-bar">
-            <span class="terminal-file">agent.ts</span>
+            <span class="terminal-file">particles.ts</span>
             <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
           </div>
-          <pre class="terminal-code" aria-label="Typewriter code demo"><code id="codeType"></code><span class="code-caret" aria-hidden="true"></span></pre>
-          <div class="terminal-output" id="codeOutput" aria-live="polite"></div>
+          <div class="terminal-stage">
+            <pre class="terminal-code" aria-label="Typewriter animation code"><code id="codeType"></code><span class="code-caret" aria-hidden="true"></span></pre>
+            <canvas class="terminal-canvas" id="demoCanvas" aria-label="运行后的粒子动画"></canvas>
+            <span class="preview-hud" id="previewHud">PARTICLE FIELD / 90 NODES</span>
+          </div>
         </div>
       </section>
 
