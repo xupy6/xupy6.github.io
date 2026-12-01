@@ -13,7 +13,7 @@ xupy6 的 GitHub Pages 个人主页与简历。
 - `index.html`：简历式主页内容（项目默认隐藏）
 - `projects.html`：Selected Work 独立页，左栏进入
 - `home.css`：主页 / 项目页的视觉样式与 4 组配色
-- `home.js`：GitHub 仓库自动获取、每日一图、Meting 在线音乐、代码打字特效、配色切换与导航高亮
+- `home.js`：GitHub 仓库自动获取、每日一图、Meting 在线音乐、AGENT ASCII 打字/运行、拉绳工具与配色切换
 - `data/repos.json`：GitHub API 限流时使用的公开仓库快照
 - `data/contributions.json`：GitHub 贡献热力图快照
 - `assets/daily-fallback.svg`：每日一图的本地回退图
@@ -26,6 +26,7 @@ xupy6 的 GitHub Pages 个人主页与简历。
 - 每日一图：`api.xygeng.cn/bing/`；失败时回退到 Bing 图片或本地 SVG。
 - 热力图：`github-contributions-api.jogruber.de`，失败时读取 `data/contributions.json`；自绘为无标签的极简网格。
 - 音乐：优先读取 Meting 开源音乐 API，失败时回退 `music/tracks.json`；支持播放、切歌、进度与暂停。
+- 终端：运行 `agent.txt` 后显示 `/ \ | _` 组成的 AGENT ASCII 字，不使用 Canvas 循环动画。
 - 快速访问：LINUX DO、V2EX、SegmentFault、掘金、Hacker News、CSDN。
 
 更新仓库快照：

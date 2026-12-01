@@ -338,42 +338,33 @@ function applyTheme(theme) {
 applyTheme(savedTheme || document.documentElement.dataset.theme || 'paper')
 themeDots.forEach(dot => dot.addEventListener('click', () => applyTheme(dot.dataset.theme)))
 
-/* ---------- typewriter animation code: type, RUN to render ---------- */
+/* ---------- typewriter ASCII AGENT: type, RUN to print ---------- */
 const lab = document.getElementById('lab')
 const codeType = document.getElementById('codeType')
-const canvas = document.getElementById('demoCanvas')
-const previewHud = document.getElementById('previewHud')
+const agentOutput = document.getElementById('agentOutput')
 const runDemoBtn = document.getElementById('runDemo')
 const runLabel = document.getElementById('runLabel')
 const codeCaret = document.querySelector('.code-caret')
 const terminal = document.querySelector('.terminal')
-const demoCode = `const canvas = document.querySelector("#stage");
-const ctx = canvas.getContext("2d");
-const dots = Array.from({ length: 90 }, () => ({
-  x: Math.random() * canvas.width,
-  y: Math.random() * canvas.height,
-  vx: (Math.random() - .5) * .7,
-  vy: (Math.random() - .5) * .7
-}));
-function frame() {
-  ctx.fillStyle = "rgba(18,21,17,.16)";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  for (const dot of dots) {
-    dot.x = (dot.x + dot.vx + canvas.width) % canvas.width;
-    dot.y = (dot.y + dot.vy + canvas.height) % canvas.height;
-    ctx.fillStyle = "#c96a51";
-    ctx.fillRect(dot.x, dot.y, 2, 2);
-  }
-  requestAnimationFrame(frame);
-}
-frame();`
+const demoCode = String.raw`const banner = [
+  "   _    ____ _____ _   _ _____",
+  "  / \  / ___| ____| \ | |_   _|",
+  " / _ \| |  _|  _| |  \| | | |",
+  "/ ___ \ |_| | |___| |\  | | |",
+  "/_/   \_\____|_____|_| \_| |_|"
+].join("\n");
+
+console.log(banner);`
+const demoOutput = String.raw`
+   _    ____ _____ _   _ _____
+  / \  / ___| ____| \ | |_   _|
+ / _ \| |  _|  _| |  \| | | |
+/ ___ \ |_| | |___| |\  | | |
+/_/   \_\____|_____|_| \_| |_|
+`
 let typingStarted = false
 let typingDone = false
 let typingFrame = null
-let animFrame = null
-let dots = []
-let running = false
-let accent = '#a33a2b'
 
 function setRunButton(label, disabled, ready = false) {
   if (!runDemoBtn) return
@@ -390,11 +381,9 @@ function finishTyping() {
   setRunButton('RUN', false, true)
 }
 
-function startTyping(force = false) {
-  if (!codeType) return
-  if (typingStarted && !force) return
+function startTyping() {
+  if (!codeType || typingStarted) return
   typingStarted = true
-  typingDone = false
   if (typingFrame) cancelAnimationFrame(typingFrame)
   if (runDemoBtn) runDemoBtn.disabled = true
   setRunButton('TYPING…', true)
@@ -407,7 +396,7 @@ function startTyping(force = false) {
   const started = performance.now()
   codeType.textContent = ''
   const tick = now => {
-    const chars = Math.min(demoCode.length, Math.floor((now - started) / 8))
+    const chars = Math.min(demoCode.length, Math.floor((now - started) / 6))
     if (chars !== index) {
       index = chars
       codeType.textContent = demoCode.slice(0, index)
@@ -418,113 +407,43 @@ function startTyping(force = false) {
   typingFrame = requestAnimationFrame(tick)
 }
 
-function fitCanvas() {
-  if (!canvas) return
-  const rect = canvas.getBoundingClientRect()
-  const dpr = Math.min(window.devicePixelRatio || 1, 2)
-  canvas.width = Math.max(2, Math.round(rect.width * dpr))
-  canvas.height = Math.max(2, Math.round(rect.height * dpr))
-  const ctx = canvas.getContext('2d')
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-  return { ctx, w: rect.width, h: rect.height }
-}
-
-function initDots(w, h) {
-  dots = Array.from({ length: 90 }, () => ({
-    x: Math.random() * w,
-    y: Math.random() * h,
-    vx: (Math.random() - .5) * .7,
-    vy: (Math.random() - .5) * .7
-  }))
-}
-
-function drawParticles(ctx, w, h, animate = true) {
-  const t = performance.now() / 1000
-  ctx.fillStyle = 'rgba(18,21,17,.16)'
-  ctx.fillRect(0, 0, w, h)
-  accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#a33a2b'
-  for (let i = 0; i < dots.length; i++) {
-    const a = dots[i]
-    if (animate) {
-      a.x = (a.x + a.vx + w) % w
-      a.y = (a.y + a.vy + h) % h
-    }
-    for (let j = i + 1; j < dots.length; j++) {
-      const b = dots[j]
-      const dx = a.x - b.x, dy = a.y - b.y
-      const d2 = dx * dx + dy * dy
-      if (d2 < 5200) {
-        ctx.globalAlpha = Math.max(0, .34 - Math.sqrt(d2) / 190)
-        ctx.strokeStyle = accent
-        ctx.lineWidth = .65
-        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke()
+function showBanner() {
+  if (!agentOutput || !terminal || !typingDone) return
+  terminal.classList.add('is-running')
+  setRunButton('RUNNING…', true)
+  agentOutput.innerHTML = ''
+  const lines = demoOutput.replace(/^\n/, '').split('\n')
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  lines.forEach((line, i) => {
+    const add = () => {
+      const span = document.createElement('span')
+      span.className = 'agent-line'
+      span.textContent = line || ' '
+      agentOutput.appendChild(span)
+      if (i === lines.length - 1) {
+        window.setTimeout(() => {
+          setRunButton('RUN AGAIN', false, true)
+        }, reduce ? 0 : 180)
       }
     }
-  }
-  ctx.globalCompositeOperation = 'lighter'
-  for (let i = 0; i < dots.length; i++) {
-    const a = dots[i]
-    const size = 1.3 + (i % 4) * .45
-    ctx.globalAlpha = .85
-    ctx.shadowBlur = 8
-    ctx.shadowColor = accent
-    ctx.fillStyle = i % 7 === 0 ? accent : '#efc19a'
-    ctx.fillRect(a.x, a.y, size, size)
-  }
-  ctx.shadowBlur = 0
-  // slow scanline, like a live monitor
-  const scanX = (t * 58) % w
-  const scan = ctx.createLinearGradient(scanX - 2, 0, scanX + 34, 0)
-  scan.addColorStop(0, 'rgba(239,193,154,0)')
-  scan.addColorStop(.55, 'rgba(239,193,154,.11)')
-  scan.addColorStop(1, 'rgba(239,193,154,0)')
-  ctx.globalAlpha = 1
-  ctx.fillStyle = scan
-  ctx.fillRect(scanX - 2, 0, 36, h)
-  ctx.globalCompositeOperation = 'source-over'
-  ctx.globalAlpha = 1
+    if (reduce) add()
+    else window.setTimeout(add, i * 75)
+  })
 }
 
-function startPreview() {
-  if (!canvas || !terminal) return
-  const fitted = fitCanvas()
-  if (!fitted) return
-  const { ctx, w, h } = fitted
-  initDots(w, h)
-  running = true
-  terminal.classList.add('is-running')
-  setRunButton('STOP', false, true)
-  if (previewHud) previewHud.textContent = 'PARTICLE FIELD / ' + dots.length + ' NODES'
-  ctx.fillStyle = '#121511'; ctx.fillRect(0, 0, w, h)
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    drawParticles(ctx, w, h, false)
-    running = false
-    setRunButton('RUN AGAIN', false, true)
-    return
-  }
-  const loop = () => {
-    if (!running) return
-    drawParticles(ctx, w, h, true)
-    animFrame = requestAnimationFrame(loop)
-  }
-  animFrame = requestAnimationFrame(loop)
-}
-
-function stopPreview() {
-  running = false
-  if (animFrame) cancelAnimationFrame(animFrame)
-  terminal?.classList.remove('is-running')
-  setRunButton('RUN AGAIN', false, true)
-}
-
-if (lab && codeType && canvas) {
-  // Start typing when the demo enters the viewport; keep a fallback timer.
+if (lab && codeType) {
   let started = false
   const startOnce = () => {
     if (started) return
+    const rect = lab.getBoundingClientRect()
+    if (rect.bottom < 60 || rect.top > window.innerHeight - 60) return
     started = true
     startTyping()
   }
+  const onScroll = () => startOnce()
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', onScroll)
+  window.setTimeout(startOnce, 120)
   if ('IntersectionObserver' in window) {
     const labObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -533,68 +452,117 @@ if (lab && codeType && canvas) {
           labObserver.disconnect()
         }
       })
-    }, { threshold: 0.18 })
+    }, { threshold: 0.16 })
     labObserver.observe(lab)
   }
-  window.setTimeout(startOnce, 800)
   if (runDemoBtn) runDemoBtn.addEventListener('click', () => {
     if (!typingDone) return
-    if (running) stopPreview()
-    else startPreview()
-  })
-  window.addEventListener('resize', () => {
-    if (running) {
-      const fitted = fitCanvas()
-      if (fitted) {
-        const { ctx, w, h } = fitted
-        ctx.fillStyle = '#121511'; ctx.fillRect(0, 0, w, h)
-        initDots(w, h)
-      }
-    }
+    terminal?.classList.remove('is-running')
+    if (agentOutput) agentOutput.innerHTML = ''
+    window.setTimeout(showBanner, 60)
   })
 }
+/* ---------- pull-cord tools: eject to bottom / dark mode ---------- */
+const pullCords = [...document.querySelectorAll('.pull-cord')]
+const modeKey = 'xupy-mode'
 
+function currentMode() {
+  return document.documentElement.dataset.mode === 'dark' ? 'dark' : 'light'
+}
 
-/* ---------- top scroll tool: choose an effect, jump to bottom ---------- */
-const scrollEffect = document.getElementById('scrollEffect')
-function scrollToBottom(mode) {
+function applyMode(mode) {
+  document.documentElement.dataset.mode = mode
+  try { localStorage.setItem(modeKey, mode) } catch (e) {}
+  const themeCord = document.querySelector('.pull-cord[data-cord="theme"]')
+  const sun = themeCord?.querySelector('.cord-sun')
+  const moon = themeCord?.querySelector('.cord-moon')
+  if (sun) sun.style.display = mode === 'dark' ? 'none' : 'block'
+  if (moon) moon.style.display = mode === 'dark' ? 'block' : 'none'
+  if (themeCord) {
+    themeCord.setAttribute('aria-label', mode === 'dark' ? '向下拉动，切换明亮模式' : '向下拉动，切换暗色模式')
+    themeCord.title = mode === 'dark' ? 'Pull: light mode' : 'Pull: dark mode'
+  }
+}
+
+function toggleMode() {
+  applyMode(currentMode() === 'dark' ? 'light' : 'dark')
+}
+
+function ejectToBottom() {
   const root = document.documentElement
   const target = Math.max(0, root.scrollHeight - window.innerHeight)
-  const previous = root.style.scrollBehavior
-  if (mode === 'instant') {
-    root.style.scrollBehavior = 'auto'
-    window.scrollTo(0, target)
-    root.style.scrollBehavior = previous
-    return
-  }
-  if (mode === 'fast') {
-    root.style.scrollBehavior = 'auto'
-    const from = window.scrollY
-    const delta = target - from
-    const started = performance.now()
-    const duration = 380
-    const tick = now => {
-      const p = Math.min(1, (now - started) / duration)
-      const eased = 1 - Math.pow(1 - p, 3)
-      window.scrollTo(0, from + delta * eased)
-      if (p < 1) requestAnimationFrame(tick)
-      else {
-        window.scrollTo(0, Math.max(0, document.documentElement.scrollHeight - window.innerHeight))
-        root.style.scrollBehavior = previous
-      }
+  const from = window.scrollY
+  if (Math.abs(target - from) < 2) return
+  const previousBehavior = root.style.scrollBehavior
+  root.style.scrollBehavior = 'auto'
+  const started = performance.now()
+  const duration = 620
+  const tick = now => {
+    const p = Math.min(1, (now - started) / duration)
+    const eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p)
+    window.scrollTo(0, from + (target - from) * eased)
+    if (p < 1) requestAnimationFrame(tick)
+    else {
+      window.scrollTo(0, Math.max(0, root.scrollHeight - window.innerHeight))
+      root.style.scrollBehavior = previousBehavior
     }
-    requestAnimationFrame(tick)
-    return
   }
-  root.style.scrollBehavior = 'smooth'
-  window.scrollTo({ top: target, behavior: 'smooth' })
-  window.setTimeout(() => { root.style.scrollBehavior = previous }, 700)
+  requestAnimationFrame(tick)
 }
-if (scrollEffect) {
-  scrollEffect.addEventListener('change', () => {
-    const mode = scrollEffect.value
-    if (!mode) return
-    scrollToBottom(mode)
-    window.setTimeout(() => { scrollEffect.value = '' }, 900)
+
+function runCord(cord) {
+  if (!cord) return
+  if (cord.dataset.cord === 'theme') toggleMode()
+  else ejectToBottom()
+}
+
+applyMode(document.documentElement.dataset.mode || 'light')
+
+pullCords.forEach(cord => {
+  const knob = cord.querySelector('.cord-knob')
+  if (!knob) return
+  let startY = 0
+  let pull = 0
+  let dragging = false
+
+  const reset = () => {
+    cord.style.setProperty('--pull', 0)
+    cord.classList.add('is-snapping')
+    window.setTimeout(() => cord.classList.remove('is-snapping'), 480)
+  }
+
+  knob.addEventListener('pointerdown', event => {
+    if (event.button !== undefined && event.button !== 0) return
+    dragging = true
+    startY = event.clientY
+    pull = 0
+    cord.classList.add('is-dragging')
+    cord.classList.remove('is-snapping')
+    if (knob.setPointerCapture) knob.setPointerCapture(event.pointerId)
+    event.preventDefault()
   })
-}
+
+  window.addEventListener('pointermove', event => {
+    if (!dragging) return
+    pull = Math.max(0, Math.min(112, event.clientY - startY))
+    cord.style.setProperty('--pull', pull)
+  }, { passive: true })
+
+  window.addEventListener('pointerup', () => {
+    if (!dragging) return
+    dragging = false
+    cord.classList.remove('is-dragging')
+    const triggered = pull >= 42
+    reset()
+    if (triggered) runCord(cord)
+  })
+
+  cord.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      runCord(cord)
+      cord.classList.add('is-snapping')
+      window.setTimeout(() => cord.classList.remove('is-snapping'), 480)
+    }
+  })
+})
