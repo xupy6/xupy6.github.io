@@ -412,23 +412,22 @@ function showBanner() {
   terminal.classList.add('is-running')
   setRunButton('RUNNING…', true)
   agentOutput.innerHTML = ''
-  const lines = demoOutput.replace(/^\n/, '').split('\n')
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  lines.forEach((line, i) => {
-    const add = () => {
-      const span = document.createElement('span')
-      span.className = 'agent-line'
-      span.textContent = line || ' '
-      agentOutput.appendChild(span)
-      if (i === lines.length - 1) {
-        window.setTimeout(() => {
-          setRunButton('RUN AGAIN', false, true)
-        }, reduce ? 0 : 180)
-      }
-    }
-    if (reduce) add()
-    else window.setTimeout(add, i * 75)
-  })
+  agentOutput.setAttribute('aria-label', 'AGENT ASCII banner')
+  const windowEl = document.createElement('div')
+  windowEl.className = 'ascii-window'
+  const track = document.createElement('div')
+  track.className = 'ascii-track'
+  const banner = demoOutput.replace(/^\n/, '').replace(/\n$/, '')
+  for (let i = 0; i < 2; i++) {
+    const block = document.createElement('pre')
+    block.className = 'ascii-block'
+    block.textContent = banner
+    if (i === 1) block.setAttribute('aria-hidden', 'true')
+    track.appendChild(block)
+  }
+  windowEl.appendChild(track)
+  agentOutput.appendChild(windowEl)
+  window.setTimeout(() => setRunButton('RUN AGAIN', false, true), 320)
 }
 
 if (lab && codeType) {
@@ -488,9 +487,12 @@ function toggleMode() {
   applyMode(currentMode() === 'dark' ? 'light' : 'dark')
 }
 
+let ejectTarget = 'bottom'
+
 function ejectToBottom() {
   const root = document.documentElement
-  const target = Math.max(0, root.scrollHeight - window.innerHeight)
+  const bottom = Math.max(0, root.scrollHeight - window.innerHeight)
+  const target = ejectTarget === 'bottom' ? bottom : 0
   const from = window.scrollY
   if (Math.abs(target - from) < 2) return
   const previousBehavior = root.style.scrollBehavior
@@ -503,8 +505,9 @@ function ejectToBottom() {
     window.scrollTo(0, from + (target - from) * eased)
     if (p < 1) requestAnimationFrame(tick)
     else {
-      window.scrollTo(0, Math.max(0, root.scrollHeight - window.innerHeight))
+      window.scrollTo(0, target)
       root.style.scrollBehavior = previousBehavior
+      ejectTarget = ejectTarget === 'bottom' ? 'top' : 'bottom'
     }
   }
   requestAnimationFrame(tick)
