@@ -338,12 +338,14 @@ function applyTheme(theme) {
 applyTheme(savedTheme || document.documentElement.dataset.theme || 'paper')
 themeDots.forEach(dot => dot.addEventListener('click', () => applyTheme(dot.dataset.theme)))
 
-/* ---------- typewriter code demo ---------- */
+/* ---------- typewriter code demo: type, then click RUN ---------- */
 const lab = document.getElementById('lab')
 const codeType = document.getElementById('codeType')
 const codeOutput = document.getElementById('codeOutput')
 const runDemoBtn = document.getElementById('runDemo')
+const runLabel = document.getElementById('runLabel')
 const codeCaret = document.querySelector('.code-caret')
+const terminal = document.querySelector('.terminal')
 const demoCode = `import { createAgent } from "./core/agent";
 
 const agent = createAgent({
@@ -360,27 +362,42 @@ const demoOutput = `> run build
 → result: shipped
   0 bytes leave the device.`
 let demoTimer = null
-let demoStarted = false
+let typingStarted = false
+let typingDone = false
+let outputRun = false
+let outputRunning = false
 
-function finishDemo() {
-  if (codeType) codeType.textContent = demoCode
-  if (codeOutput) {
-    codeOutput.textContent = demoOutput
-    codeOutput.classList.add('is-run')
-  }
-  if (codeCaret) codeCaret.style.display = 'none'
+function setRunButton(label, disabled, ready = false) {
+  if (!runDemoBtn) return
+  if (runLabel) runLabel.textContent = label
+  runDemoBtn.disabled = disabled
+  runDemoBtn.classList.toggle('is-ready', ready)
 }
 
-function startDemo(force = false) {
+function finishTyping() {
+  if (!codeType) return
+  codeType.textContent = demoCode
+  typingDone = true
+  if (codeCaret) codeCaret.style.display = 'none'
+  setRunButton('RUN', false, true)
+}
+
+function startTyping(force = false) {
   if (!codeType || !codeOutput) return
-  if (demoStarted && !force) return
-  demoStarted = true
+  if (typingStarted && !force) return
+  typingStarted = true
+  typingDone = false
+  outputRun = false
+  outputRunning = false
   if (demoTimer) clearTimeout(demoTimer)
-  codeOutput.textContent = ''
+  codeOutput.innerHTML = ''
   codeOutput.classList.remove('is-run')
+  terminal?.classList.remove('is-running')
+  if (runDemoBtn) runDemoBtn.disabled = true
+  setRunButton('TYPING…', true)
   if (codeCaret) codeCaret.style.display = 'inline-block'
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    finishDemo()
+    finishTyping()
     return
   }
   let index = 0
@@ -389,27 +406,60 @@ function startDemo(force = false) {
     index += 1
     codeType.textContent = demoCode.slice(0, index)
     if (index < demoCode.length) {
-      demoTimer = setTimeout(type, 13)
+      demoTimer = setTimeout(type, 12)
     } else {
-      demoTimer = setTimeout(finishDemo, 350)
+      demoTimer = setTimeout(finishTyping, 260)
     }
   }
-  demoTimer = setTimeout(type, 180)
+  demoTimer = setTimeout(type, 120)
+}
+
+function runOutput() {
+  if (!typingDone || !codeOutput || outputRunning) return
+  outputRunning = true
+  outputRun = true
+  codeOutput.innerHTML = ''
+  codeOutput.classList.add('is-run')
+  terminal?.classList.add('is-running')
+  setRunButton('RUNNING…', true)
+  const lines = demoOutput.split('\n')
+  lines.forEach((line, i) => {
+    setTimeout(() => {
+      const span = document.createElement('span')
+      let cls = 'output-line'
+      if (line.startsWith('✓')) cls += ' is-ok'
+      else if (line.startsWith('→')) cls += ' is-result'
+      else if (line.startsWith('  ')) cls += ' is-muted'
+      span.className = cls
+      span.textContent = line || ' '
+      codeOutput.appendChild(span)
+      if (i === lines.length - 1) {
+        setTimeout(() => {
+          outputRunning = false
+          terminal?.classList.remove('is-running')
+          setRunButton('RUN AGAIN', false, true)
+        }, 260)
+      }
+    }, i * 190)
+  })
 }
 
 if (lab && codeType) {
+  // Reliable auto-start: type once shortly after load, even before scrolling.
+  demoTimer = setTimeout(() => startTyping(), 500)
   if ('IntersectionObserver' in window) {
     const labObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          startDemo()
+          startTyping()
           labObserver.disconnect()
         }
       })
-    }, { threshold: 0.2 })
+    }, { threshold: 0.15 })
     labObserver.observe(lab)
-  } else {
-    startDemo()
   }
-  if (runDemoBtn) runDemoBtn.addEventListener('click', () => startDemo(true))
+  if (runDemoBtn) runDemoBtn.addEventListener('click', () => {
+    if (!typingDone) return
+    runOutput()
+  })
 }

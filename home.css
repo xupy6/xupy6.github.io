@@ -890,3 +890,46 @@ html[data-theme="clay"] {
 @media (max-width: 760px) {
   .projects-status { display: block; line-height: 1.8; }
 }
+
+/* landscape tablets: keep the first screen ending at the daily frame */
+@media (orientation: landscape) and (min-width: 900px) {
+  .first-screen { min-height: calc(100vh - 58px); }
+  .hero { padding: 8px 0 22px; }
+  .hero h2 { margin-top: 14px; font-size: clamp(38px, 4.8vw, 62px); }
+  .hero-lead { margin-top: 14px; line-height: 1.7; }
+  .hero-actions { margin-top: 16px; }
+  .hero-meta { margin-top: 22px; padding-top: 12px; }
+  .daily { position: relative; padding: 10px 0 0; }
+  .daily-media { height: clamp(180px, 25vh, 220px); }
+  .daily figcaption {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    margin: 0; padding: 7px 10px;
+    color: #f7f2e7;
+    background: linear-gradient(180deg, transparent, rgba(23,23,20,.55));
+    text-shadow: 0 1px 2px rgba(0,0,0,.5);
+  }
+}
+@media (orientation: landscape) and (min-width: 900px) and (max-width: 1080px) {
+  .first-screen { min-height: calc(100vh - 46px); }
+}
+
+/* run button states */
+.lab-run:disabled { opacity: .48; cursor: wait; }
+.lab-run.is-ready { color: var(--accent); border-color: var(--accent); }
+.terminal.is-running { border-color: #6b3c31; box-shadow: 0 0 0 1px rgba(163,58,43,.25); }
+.terminal-output .output-line {
+  display: block;
+  opacity: 0;
+  transform: translateY(3px);
+  animation: outputIn .28s ease forwards;
+}
+.terminal-output .output-line.is-ok { color: #8dcaa4; }
+.terminal-output .output-line.is-result { color: #e8b38c; }
+.terminal-output .output-line.is-muted { color: #7f8d7c; }
+@keyframes outputIn { to { opacity: 1; transform: none; } }
+
+/* short landscape viewports: keep the rail clean without a clipped utility */
+@media (orientation: landscape) and (min-width: 900px) and (max-height: 840px) {
+  .print-btn { display: none; }
+  .rail { padding-bottom: 12px; }
+}
