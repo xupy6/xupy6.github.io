@@ -26,7 +26,7 @@ xupy6 的 GitHub Pages 个人主页与简历。
 - 每日一图：`api.xygeng.cn/bing/`；失败时回退到 Bing 图片或本地 SVG。
 - 热力图：`github-contributions-api.jogruber.de`，失败时读取 `data/contributions.json`；自绘为无标签的极简网格。
 - 音乐：优先读取 Meting 开源音乐 API，失败时回退 `music/tracks.json`；支持播放、切歌、进度与暂停。
-- 快速访问：LINUX DO、V2EX、SegmentFault、酷安、掘金、Hacker News、CSDN。
+- 快速访问：LINUX DO、V2EX、SegmentFault、掘金、Hacker News、CSDN。
 
 更新仓库快照：
 
