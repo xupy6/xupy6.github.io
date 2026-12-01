@@ -125,7 +125,7 @@
         <a href="#stack"><span>02</span>Toolkit</a>
         <a href="#links"><span>03</span>Quick Access</a>
         <a href="#contact"><span>04</span>Contact</a>
-        <a href="#work"><span>05</span>Selected Work</a>
+        <a href="./projects.html"><span>05</span>Selected Work</a>
         <a href="./blog.html"><span>06</span>Blog</a>
       </nav>
 
@@ -193,6 +193,24 @@
         </figcaption>
       </figure>
       </div>
+
+      <section id="lab" class="lab" data-reveal aria-label="Interactive code demo">
+        <div class="lab-head">
+          <div>
+            <p class="eyebrow">LIVE / BUILD LOG</p>
+            <h2>Code, then ship.</h2>
+          </div>
+          <button class="lab-run" id="runDemo" type="button"><svg class="icon"><use href="#i-play"/></svg> RUN AGAIN</button>
+        </div>
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="terminal-file">agent.ts</span>
+            <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <pre class="terminal-code" aria-label="Typewriter code demo"><code id="codeType"></code><span class="code-caret" aria-hidden="true"></span></pre>
+          <div class="terminal-output" id="codeOutput" aria-live="polite"></div>
+        </div>
+      </section>
 
       <section id="education" class="section split-section" data-reveal>
         <div class="section-head">
@@ -274,7 +292,7 @@
       <section id="links" class="section" data-reveal>
         <div class="section-head">
           <div><span class="section-num">03</span><h2>Quick Access</h2></div>
-          <p>常看的社区、论坛与工具，集中放在这里。</p>
+          <p>常看的社区、论坛与技术博客，集中放在这里。</p>
         </div>
         <div class="quick-grid">
           <a class="quick-link" href="https://linux.do/" target="_blank" rel="noreferrer">
@@ -305,6 +323,11 @@
           <a class="quick-link" href="https://news.ycombinator.com/" target="_blank" rel="noreferrer">
             <span class="quick-icon"><svg class="icon"><use href="#i-globe"/></svg></span>
             <span><strong>Hacker News</strong><small>全球技术 / 创业</small></span>
+            <svg class="icon quick-arrow"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="quick-link" href="https://blog.csdn.net/qq_46630249" target="_blank" rel="noreferrer">
+            <span class="quick-icon"><svg class="icon"><use href="#i-book"/></svg></span>
+            <span><strong>CSDN</strong><small>技术博客 / qq_46630249</small></span>
             <svg class="icon quick-arrow"><use href="#i-arrow"/></svg>
           </a>
         </div>
@@ -338,86 +361,7 @@
         </div>
       </section>
 
-      <section id="work" class="section" data-reveal>
-        <div class="section-head">
-          <div><span class="section-num">05</span><h2>Selected Work</h2></div>
-          <p><span id="repoStatus">SYNCING GITHUB...</span><br />每个项目都可以直接进入 GitHub 仓库。</p>
-        </div>
 
-        <div class="project-grid" id="repoGrid">
-          <a class="project project-featured" href="https://github.com/xupy6/anxun-video-security" target="_blank" rel="noreferrer">
-            <div class="project-top">
-              <span class="project-icon"><svg class="icon"><use href="#i-shield"/></svg></span>
-              <span class="project-arrow"><svg class="icon"><use href="#i-arrow"/></svg></span>
-            </div>
-            <p class="project-kicker">VIDEO SECURITY / EDGE AI · 2026</p>
-            <h3>安巡 <span>Anxun</span></h3>
-            <p class="project-desc">视频安防监控智能预警系统。Vue 3 运营台 + 手机端 MediaPipe 端侧目标检测 + WebSocket 实时预警，本地优先，视频不出设备。</p>
-            <div class="tags"><span>Vue 3</span><span>MediaPipe</span><span>WebSocket</span><span>Node</span></div>
-            <span class="project-repo"><svg class="icon"><use href="#i-github"/></svg> xupy6/anxun-video-security</span>
-          </a>
-
-          <a class="project" href="https://github.com/xupy6/vela" target="_blank" rel="noreferrer">
-            <div class="project-top">
-              <span class="project-icon"><svg class="icon"><use href="#i-browser"/></svg></span>
-              <span class="project-arrow"><svg class="icon"><use href="#i-arrow"/></svg></span>
-            </div>
-            <p class="project-kicker">ANDROID / BROWSER · 2026</p>
-            <h3>Vela <span>轻量浏览器</span></h3>
-            <p class="project-desc">轻量极简的 Android 浏览器：无痕浏览、用户脚本、广告拦截与 B 站解析脚本，单 APK 交付。</p>
-            <div class="tags"><span>Android</span><span>WebView</span><span>UserScript</span></div>
-            <span class="project-repo"><svg class="icon"><use href="#i-github"/></svg> xupy6/vela</span>
-          </a>
-
-          <a class="project" href="https://github.com/xupy6/wumiao-werewolf" target="_blank" rel="noreferrer">
-            <div class="project-top">
-              <span class="project-icon"><svg class="icon"><use href="#i-users"/></svg></span>
-              <span class="project-arrow"><svg class="icon"><use href="#i-arrow"/></svg></span>
-            </div>
-            <p class="project-kicker">GAME / AGENT · 2026</p>
-            <h3>雾灯村 <span>狼人杀</span></h3>
-            <p class="project-desc">单 APK 狼人杀：自建 DeepSeek Agent 对局、Qwen3-TTS 语音与用户自填双 Key，探索可交互的 AI 游戏体验。</p>
-            <div class="tags"><span>Android</span><span>DeepSeek</span><span>TTS</span><span>Agent</span></div>
-            <span class="project-repo"><svg class="icon"><use href="#i-github"/></svg> xupy6/wumiao-werewolf</span>
-          </a>
-
-          <a class="project" href="https://github.com/xupy6/relation-slice" target="_blank" rel="noreferrer">
-            <div class="project-top">
-              <span class="project-icon"><svg class="icon"><use href="#i-network"/></svg></span>
-              <span class="project-arrow"><svg class="icon"><use href="#i-arrow"/></svg></span>
-            </div>
-            <p class="project-kicker">LANGGRAPH / RAG · 2026</p>
-            <h3>Relation Slice <span>关系切片</span></h3>
-            <p class="project-desc">基于 LangGraph 的聊天记录分析 Web 应用：多源导入、截图 OCR、关系量化评估与赛博人物克隆对话。</p>
-            <div class="tags"><span>LangGraph</span><span>RAG</span><span>OCR</span><span>FastAPI</span></div>
-            <span class="project-repo"><svg class="icon"><use href="#i-github"/></svg> xupy6/relation-slice</span>
-          </a>
-
-          <a class="project" href="https://github.com/xupy6/AutoFin" target="_blank" rel="noreferrer">
-            <div class="project-top">
-              <span class="project-icon"><svg class="icon"><use href="#i-chart"/></svg></span>
-              <span class="project-arrow"><svg class="icon"><use href="#i-arrow"/></svg></span>
-            </div>
-            <p class="project-kicker">MULTI-AGENT / FINANCE · 2026</p>
-            <h3>AutoFin <span>金融分析</span></h3>
-            <p class="project-desc">面向金融与行业研究的多 Agent 分析平台：统一 LLM 编排、RAG、协作分析、结构化可视化与报告 / PPT 生成。</p>
-            <div class="tags"><span>Multi-Agent</span><span>RAG</span><span>Finance</span><span>Report</span></div>
-            <span class="project-repo"><svg class="icon"><use href="#i-github"/></svg> xupy6/AutoFin</span>
-          </a>
-
-          <a class="project" href="https://github.com/xupy6/xupy6.github.io" target="_blank" rel="noreferrer">
-            <div class="project-top">
-              <span class="project-icon"><svg class="icon"><use href="#i-terminal"/></svg></span>
-              <span class="project-arrow"><svg class="icon"><use href="#i-arrow"/></svg></span>
-            </div>
-            <p class="project-kicker">PERSONAL SITE / STATIC · 2026</p>
-            <h3>This Site <span>个人主页</span></h3>
-            <p class="project-desc">纯静态个人主页与博客：记录项目、文章和实验，保持无构建、可读、可持续维护。</p>
-            <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-            <span class="project-repo"><svg class="icon"><use href="#i-github"/></svg> xupy6/xupy6.github.io</span>
-          </a>
-        </div>
-      </section>
 
       <footer class="footer">
         <span>© <span id="year">2026</span> 404</span>

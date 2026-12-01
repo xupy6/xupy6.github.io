@@ -10,13 +10,14 @@ xupy6 的 GitHub Pages 个人主页与简历。
 
 这是一个纯静态站点，不依赖 Node、Vite 或构建流程。修改以下文件后直接提交并推送即可自动更新：
 
-- `index.html`：简历式主页内容
-- `home.css`：简历主页的视觉样式
-- `home.js`：GitHub 仓库自动获取、每日一图、音乐播放与导航高亮
+- `index.html`：简历式主页内容（项目默认隐藏）
+- `projects.html`：Selected Work 独立页，左栏进入
+- `home.css`：主页 / 项目页的视觉样式与 4 组配色
+- `home.js`：GitHub 仓库自动获取、每日一图、Meting 在线音乐、代码打字特效、配色切换与导航高亮
 - `data/repos.json`：GitHub API 限流时使用的公开仓库快照
 - `data/contributions.json`：GitHub 贡献热力图快照
 - `assets/daily-fallback.svg`：每日一图的本地回退图
-- `music/1–3.mp3`、`music/tracks.json`：本地音乐播放器曲目
+- `music/1–3.mp3`、`music/tracks.json`：本地音乐播放器回退曲目
 - `styles.css` / `script.js`：博客页面沿用的旧样式与交互
 
 ## 主页外部数据
@@ -24,8 +25,8 @@ xupy6 的 GitHub Pages 个人主页与简历。
 - 项目列表：优先请求 GitHub 公开 API；失败时读取 `data/repos.json` 快照。
 - 每日一图：`api.xygeng.cn/bing/`；失败时回退到 Bing 图片或本地 SVG。
 - 热力图：`github-contributions-api.jogruber.de`，失败时读取 `data/contributions.json`；自绘为无标签的极简网格。
-- 音乐：优先读取 `music/tracks.json`，音频文件在 `music/` 目录；支持播放、切歌、进度与暂停。
-- 快速访问：LINUX DO、妖火论坛、酷安、GitHub、Blog、xupy.top。
+- 音乐：优先读取 Meting 开源音乐 API，失败时回退 `music/tracks.json`；支持播放、切歌、进度与暂停。
+- 快速访问：LINUX DO、V2EX、SegmentFault、酷安、掘金、Hacker News、CSDN。
 
 更新仓库快照：
 

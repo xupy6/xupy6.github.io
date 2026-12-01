@@ -538,7 +538,7 @@ main { padding: 58px 64px 38px; min-width: 0; }
 }
 .daily figcaption #dailyTitle { color: var(--ink-2); letter-spacing: .02em; }
 
-.quick-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+.quick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
 .quick-link {
   display: flex; align-items: center; gap: 10px;
   min-height: 64px;
@@ -771,3 +771,122 @@ html[data-theme="clay"] {
   .theme-label { display: none; }
 }
 @media print { .theme-switcher { display: none; } }
+
+/* ---------- live code demo ---------- */
+.lab { padding: 26px 0 38px; border-bottom: 1px solid var(--line); }
+.lab-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 12px; }
+.lab-head h2 {
+  margin-top: 4px;
+  font-family: var(--serif);
+  font-size: 28px;
+  line-height: 1.1;
+  letter-spacing: -.03em;
+  font-weight: 500;
+}
+.lab-run {
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 30px; padding: 0 10px;
+  border: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .08em;
+  color: var(--muted);
+  background: transparent;
+  transition: color .2s, border-color .2s;
+}
+.lab-run:hover { color: var(--text); border-color: var(--accent); }
+.lab-run .icon { width: 10px; height: 10px; }
+.terminal { background: #121511; border: 1px solid #30352c; color: #d8e2d4; }
+.terminal-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 11px; border-bottom: 1px solid #2b3028; }
+.terminal-file { font-family: var(--mono); font-size: 8px; color: #929b8d; letter-spacing: .06em; }
+.terminal-dots { display: flex; gap: 4px; }
+.terminal-dots i { width: 4px; height: 4px; border-radius: 50%; background: #41473c; }
+.terminal-code {
+  margin: 0;
+  padding: 13px 15px;
+  min-height: 190px;
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.75;
+  color: #cbd8c5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.terminal-code code { font: inherit; }
+.code-caret {
+  display: inline-block;
+  width: 5px; height: 11px;
+  margin-left: 2px;
+  background: #c96a51;
+  vertical-align: -1px;
+  animation: caretBlink .9s step-end infinite;
+}
+@keyframes caretBlink { 50% { opacity: 0; } }
+.terminal-output {
+  min-height: 0;
+  padding: 0 15px;
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.85;
+  color: #7fb894;
+  white-space: pre-wrap;
+}
+.terminal-output.is-run { padding-bottom: 13px; }
+.terminal-output.is-run::before { content: ""; display: block; height: 1px; background: #2b3028; margin-bottom: 9px; }
+@media (max-width: 760px) {
+  .lab-head { display: block; }
+  .lab-run { margin-top: 10px; }
+  .terminal-code { min-height: 210px; font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .code-caret { animation: none; }
+}
+
+/* ---------- selected work page ---------- */
+.projects-main { padding: 58px 64px 38px; min-width: 0; }
+.projects-hero { padding: 14px 0 30px; border-bottom: 1px solid var(--line); }
+.projects-hero h1 {
+  margin-top: 12px;
+  font-family: var(--serif);
+  font-size: clamp(44px, 5.4vw, 68px);
+  line-height: 1;
+  letter-spacing: -.05em;
+  font-weight: 500;
+}
+.projects-hero > p { max-width: 560px; margin-top: 16px; font-size: 12px; line-height: 1.85; color: var(--ink-2); }
+.back-link {
+  display: inline-flex; align-items: center; gap: 7px;
+  margin-top: 20px;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: .06em;
+  color: var(--muted);
+}
+.back-link .icon { width: 13px; height: 13px; transform: rotate(180deg); }
+.back-link:hover { color: var(--accent); }
+.projects-main .section { border-bottom: 0; padding-top: 34px; }
+.projects-main .section-head { margin-bottom: 22px; }
+.projects-main .footer { margin-top: 10px; }
+@media (max-width: 1080px) {
+  .projects-main { padding: 46px 40px 30px; }
+  .projects-hero { padding-top: 5px; }
+}
+@media (max-width: 760px) {
+  .projects-main { padding: 36px 20px 26px; }
+  .projects-hero h1 { font-size: 48px; }
+}
+
+.projects-status {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--muted);
+}
+.projects-status #repoStatus { color: var(--accent); letter-spacing: .08em; }
+@media (max-width: 760px) {
+  .projects-status { display: block; line-height: 1.8; }
+}

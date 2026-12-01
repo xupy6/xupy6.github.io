@@ -337,3 +337,79 @@ function applyTheme(theme) {
 }
 applyTheme(savedTheme || document.documentElement.dataset.theme || 'paper')
 themeDots.forEach(dot => dot.addEventListener('click', () => applyTheme(dot.dataset.theme)))
+
+/* ---------- typewriter code demo ---------- */
+const lab = document.getElementById('lab')
+const codeType = document.getElementById('codeType')
+const codeOutput = document.getElementById('codeOutput')
+const runDemoBtn = document.getElementById('runDemo')
+const codeCaret = document.querySelector('.code-caret')
+const demoCode = `import { createAgent } from "./core/agent";
+
+const agent = createAgent({
+  tools: ["search", "read", "write"],
+  memory: "local-first"
+});
+
+const result = await agent.run(
+  "ship something useful"
+);`
+const demoOutput = `> run build
+✓ 3 tools registered
+✓ local memory attached
+→ result: shipped
+  0 bytes leave the device.`
+let demoTimer = null
+let demoStarted = false
+
+function finishDemo() {
+  if (codeType) codeType.textContent = demoCode
+  if (codeOutput) {
+    codeOutput.textContent = demoOutput
+    codeOutput.classList.add('is-run')
+  }
+  if (codeCaret) codeCaret.style.display = 'none'
+}
+
+function startDemo(force = false) {
+  if (!codeType || !codeOutput) return
+  if (demoStarted && !force) return
+  demoStarted = true
+  if (demoTimer) clearTimeout(demoTimer)
+  codeOutput.textContent = ''
+  codeOutput.classList.remove('is-run')
+  if (codeCaret) codeCaret.style.display = 'inline-block'
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    finishDemo()
+    return
+  }
+  let index = 0
+  codeType.textContent = ''
+  const type = () => {
+    index += 1
+    codeType.textContent = demoCode.slice(0, index)
+    if (index < demoCode.length) {
+      demoTimer = setTimeout(type, 13)
+    } else {
+      demoTimer = setTimeout(finishDemo, 350)
+    }
+  }
+  demoTimer = setTimeout(type, 180)
+}
+
+if (lab && codeType) {
+  if ('IntersectionObserver' in window) {
+    const labObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          startDemo()
+          labObserver.disconnect()
+        }
+      })
+    }, { threshold: 0.2 })
+    labObserver.observe(lab)
+  } else {
+    startDemo()
+  }
+  if (runDemoBtn) runDemoBtn.addEventListener('click', () => startDemo(true))
+}
