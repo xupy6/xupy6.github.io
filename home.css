@@ -1181,3 +1181,38 @@ html[data-mode="dark"] .terminal { border-color: #3b453b; }
   .rail-nav a { padding: 5px 0; }
   .rail-bottom { margin-top: auto; }
 }
+
+/* Clawd, the Claude Code pixel pet — original GIF, transparent whitespace cropped by CSS */
+.clawd-pet {
+  position: fixed;
+  right: 24px;
+  bottom: 18px;
+  z-index: 75;
+  width: 100px;
+  height: 70px;
+  display: block;
+  overflow: hidden;
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, .12));
+  animation: clawdBob 3.4s ease-in-out infinite;
+  transition: transform .2s ease;
+}
+.clawd-pet:hover { transform: translateY(-2px) scale(1.04); }
+.clawd-window { display: block; width: 100%; height: 100%; position: relative; overflow: hidden; }
+.clawd-window img {
+  position: absolute;
+  width: 260px;
+  height: auto;
+  left: -82px;
+  top: -174px;
+  image-rendering: pixelated;
+  display: block;
+}
+@keyframes clawdBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@media (max-width: 760px) {
+  .clawd-pet { width: 74px; height: 52px; right: 12px; bottom: 10px; }
+  .clawd-window img { width: 190px; left: -60px; top: -126px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clawd-pet { animation: none; }
+}
+@media print { .clawd-pet { display: none; } }
