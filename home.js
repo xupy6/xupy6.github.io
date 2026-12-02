@@ -47,6 +47,11 @@ const repoMeta = {
     desc: '视频安防监控智能预警系统。Vue 3 运营台 + 手机端 MediaPipe 端侧目标检测 + WebSocket 实时预警，本地优先，视频不出设备。',
     tags: ['Vue 3', 'MediaPipe', 'WebSocket', 'Node']
   },
+  idiary: {
+    icon: 'i-book', title: 'idiary', sub: '日记', kicker: 'ANDROID / LOCAL-FIRST',
+    desc: '一本本地优先的液态玻璃日记：照片、AI 视觉总结、轻音乐与 Word / JSON 导出，单 APK 交付。',
+    tags: ['Android', 'WebView', 'DeepSeek', 'IndexedDB']
+  },
   vela: {
     icon: 'i-browser', title: 'Vela', sub: '轻量浏览器', kicker: 'ANDROID / BROWSER',
     desc: '轻量极简的 Android 浏览器：无痕浏览、用户脚本、广告拦截与 B 站解析脚本，单 APK 交付。',
@@ -74,7 +79,7 @@ const repoMeta = {
   }
 }
 
-const priorityRepos = ['anxun-video-security', 'vela', 'wumiao-werewolf', 'relation-slice', 'AutoFin', 'xupy6.github.io']
+const priorityRepos = ['anxun-video-security', 'idiary', 'vela', 'wumiao-werewolf', 'relation-slice', 'AutoFin', 'xupy6.github.io']
 
 function escapeHtml(value = '') {
   return String(value)
@@ -110,7 +115,7 @@ function repoCard(repo, index) {
 async function loadRepos() {
   if (!repoGrid || !repoStatus) return
   try {
-    const cacheKey = 'xupy6-repos-v1'
+    const cacheKey = 'xupy6-repos-v2'
     const raw = sessionStorage.getItem(cacheKey)
     if (raw) {
       const cached = JSON.parse(raw)
