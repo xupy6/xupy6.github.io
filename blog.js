@@ -148,30 +148,26 @@ function normalizePost(file, markdown) {
 
 function renderPostList(posts) {
   filteredPosts = posts;
-  blogCount.textContent = `${posts.length} posts`;
+  blogCount.textContent = `${posts.length} 篇`;
   if (blogSidebarCount) {
     blogSidebarCount.textContent = `${loadedPosts.length} posts`;
   }
 
   if (!posts.length) {
-    blogList.innerHTML = `
-      <article class="blog-card">
-        <span>Empty</span>
-        <h2>没有匹配的笔记</h2>
-        <p>换一个关键词或标签试试。</p>
-      </article>
-    `;
+    blogList.innerHTML = loadedPosts.length
+      ? `<div class="empty">没有匹配的笔记，换个关键词试试。</div>`
+      : `<div class="empty">还没有文章。<br>之后在后台写下的第一篇，会出现在这里。</div>`;
     return;
   }
 
   blogList.innerHTML = posts
     .map(
-      (post, index) => `
-        <button class="blog-card ${post.name === activePostName ? "active" : ""}" type="button" data-name="${escapeHtml(post.name)}">
-          <span>${escapeHtml(formatPostDate(post.date) || "Note")}</span>
+      (post) => `
+        <button class="card ${post.name === activePostName ? "active" : ""}" type="button" data-name="${escapeHtml(post.name)}">
+          <span class="card-date">${escapeHtml(formatPostDate(post.date) || "Note")}</span>
           <h2>${escapeHtml(post.title)}</h2>
           <p>${escapeHtml(post.summary)}</p>
-          <div class="blog-card-tags">
+          <div class="card-tags">
             ${post.tags.slice(0, 3).map((tag) => `<i>${escapeHtml(tag)}</i>`).join("")}
           </div>
         </button>
@@ -179,7 +175,7 @@ function renderPostList(posts) {
     )
     .join("");
 
-  blogList.querySelectorAll(".blog-card").forEach((card) => {
+  blogList.querySelectorAll(".card").forEach((card) => {
     card.addEventListener("click", () => openPostByName(card.dataset.name));
   });
 }
@@ -232,24 +228,35 @@ function openPost(index) {
   }
 
   activePostName = post.name;
-  blogList.querySelectorAll(".blog-card").forEach((card, cardIndex) => {
+  blogList.querySelectorAll(".card").forEach((card, cardIndex) => {
     card.classList.toggle("active", filteredPosts[cardIndex]?.name === post.name);
   });
 
+  const minutes = Math.max(1, Math.round(post.body.replace(/\s/g, "").length / 350));
+
+  blogPost.hidden = false;
   blogPost.innerHTML = `
-    <header class="blog-post-head">
-      <button class="blog-back" type="button">文章列表</button>
-      <p class="eyebrow">${escapeHtml(formatPostDate(post.date) || "Blog")}</p>
+    <button class="back" type="button" id="blogBack">← 返回列表</button>
+    <header class="post-head">
+      <p class="post-date">${escapeHtml(formatPostDate(post.date) || "Note")} · 约 ${minutes} 分钟</p>
       <h1>${escapeHtml(post.title)}</h1>
-      <div class="blog-tags">
+      ${post.summary ? `<p class="post-summary">${escapeHtml(post.summary)}</p>` : ""}
+      <div class="post-tags">
         ${post.tags.map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}
       </div>
     </header>
-    <div class="blog-content">${renderMarkdown(post.body)}</div>
+    <div class="post-body">${renderMarkdown(post.body)}</div>
   `;
 
-  blogPost.querySelector(".blog-back")?.addEventListener("click", () => {
-    document.querySelector(".blog-list")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.body.dataset.view = "post";
+  window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+
+  blogPost.querySelector("#blogBack")?.addEventListener("click", () => {
+    document.body.dataset.view = "list";
+    const url = new URL(window.location.href);
+    url.searchParams.delete("post");
+    window.history.replaceState({}, "", url);
+    window.scrollTo({ top: 0, behavior: "auto" });
   });
 
   const url = new URL(window.location.href);
@@ -308,25 +315,24 @@ async function loadBlogPosts() {
     renderTagFilters(loadedPosts);
     renderPostList(loadedPosts);
 
+    if (!loadedPosts.length) {
+      document.querySelector(".list-tools")?.classList.add("is-empty");
+    }
     blogSearch?.addEventListener("input", applyFilters);
 
     const selected = new URLSearchParams(window.location.search).get("post");
-    const selectedIndex = Math.max(0, loadedPosts.findIndex((post) => post.name === selected));
-    if (loadedPosts.length) {
-      openPost(selectedIndex);
+    if (selected) {
+      const selectedIndex = loadedPosts.findIndex((post) => post.name === selected);
+      if (selectedIndex >= 0) {
+        openPost(selectedIndex);
+      }
     }
   } catch (error) {
     blogCount.textContent = "Offline";
     if (blogSidebarCount) {
       blogSidebarCount.textContent = "Offline";
     }
-    blogList.innerHTML = `
-      <article class="blog-card">
-        <span>Unavailable</span>
-        <h2>暂时没有读取到博客</h2>
-        <p>确认仓库里存在 blogs/*.md 文件，并且 GitHub Pages 已完成同步。错误：${escapeHtml(error.message)}</p>
-      </article>
-    `;
+    blogList.innerHTML = `<div class="empty">暂时没有读取到笔记。<br>错误：${escapeHtml(error.message)}</div>`;
   }
 }
 
@@ -343,6 +349,11 @@ function formatPostDate(value) {
     day: "2-digit",
     year: "numeric",
   });
+}
+
+const yearEl = document.getElementById("year");
+if (yearEl) {
+  yearEl.textContent = new Date().getFullYear();
 }
 
 loadBlogPosts();

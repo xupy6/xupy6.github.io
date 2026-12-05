@@ -1,59 +1,94 @@
 # xupy6.github.io
 
-xupy6 的 GitHub Pages 个人主页与简历。
+xupy6 的个人主页：简历、项目索引与博客。纯静态站点，无构建步骤，推送即发布。
 
-访问地址：
+**线上地址：<https://xupy6.github.io>**
 
-- https://xupy6.github.io/
+<p>
+  <img alt="HTML" src="https://img.shields.io/badge/HTML-5-e34f26?style=flat-square&logo=html5&logoColor=white">
+  <img alt="CSS" src="https://img.shields.io/badge/CSS-3-1572b6?style=flat-square&logo=css3&logoColor=white">
+  <img alt="JS" src="https://img.shields.io/badge/JavaScript-ES2022-f7df1e?style=flat-square&logo=javascript&logoColor=black">
+  <img alt="Pages" src="https://img.shields.io/badge/Hosted%20on-GitHub%20Pages-222?style=flat-square&logo=github">
+</p>
 
-## 维护方式
+## 页面
 
-这是一个纯静态站点，不依赖 Node、Vite 或构建流程。修改以下文件后直接提交并推送即可自动更新：
+| 路径 | 内容 |
+| --- | --- |
+| `/` | 简历式主页：个人信息、项目、贡献热力图、每日一图、在线音乐、终端 AGENT 动画 |
+| `/projects.html` | Selected Work 独立页 |
+| `/blog.html` | 博客列表与阅读页（Markdown 渲染、标签筛选、搜索） |
+| `/projects/relation-slice/` | Relation Slice 前端构建产物的静态副本 |
+| `/projects/autofin/` | AutoFin Flask 前端模板同步出的静态副本 |
 
-- `index.html`：简历式主页内容（项目默认隐藏）
-- `projects.html`：Selected Work 独立页，左栏进入
-- `home.css`：主页 / 项目页的视觉样式与 4 组配色
-- `home.js`：GitHub 仓库自动获取、每日一图、Meting 在线音乐、AGENT ASCII 打字/运行、拉绳工具与配色切换
-- `data/repos.json`：GitHub API 限流时使用的公开仓库快照
-- `data/contributions.json`：GitHub 贡献热力图快照
-- `assets/daily-fallback.svg`：每日一图的本地回退图
-- `music/1–3.mp3`、`music/tracks.json`：本地音乐播放器回退曲目
-- `styles.css` / `script.js`：博客页面沿用的旧样式与交互
+## 特性
 
-## 主页外部数据
+- **无构建**：直接编辑 HTML / CSS / JS，提交后 GitHub Pages 自动发布。
+- **主题与动效**：4 组配色、拉绳开关、悬浮导航、卡片动效，全部原生实现。
+- **数据有兜底**：GitHub 仓库、贡献热力图、每日一图、音乐都优先走公开 API，失败时回退到 `data/*.json` 或本地资源。
+- **博客**：`blogs/*.md` + front matter，前端读取 `blogs/index.json` 渲染，带标签筛选与全文搜索。
 
-- 项目列表：优先请求 GitHub 公开 API；失败时读取 `data/repos.json` 快照。
-- 每日一图：`api.xygeng.cn/bing/`；失败时回退到 Bing 图片或本地 SVG。
-- 热力图：`github-contributions-api.jogruber.de`，失败时读取 `data/contributions.json`；自绘为无标签的极简网格。
-- 音乐：优先读取 Meting 开源音乐 API，失败时回退 `music/tracks.json`；支持播放、切歌、进度与暂停。
-- 终端：运行 `agent.txt` 后显示 `/ \ | _` 组成的 AGENT ASCII 字，不使用 Canvas 循环动画。
-- 快速访问：LINUX DO、V2EX、SegmentFault、掘金、Hacker News、CSDN。
+## 目录
+
+```text
+.
+├── index.html            # 主页
+├── projects.html         # 项目页
+├── blog.html / blog.js   # 博客页与 Markdown 渲染
+├── blogs/                # 博客文章（*.md）与 index.json
+├── home.css / home.js    # 主页样式与交互（仓库列表、热力图、音乐、AGENT）
+├── styles.css / script.js# 旧版样式（博客早期使用）
+├── data/                 # 仓库快照与贡献热力图快照
+├── assets/               # 每日一图回退、像素宠物等
+├── music/                # 本地音乐回退曲目
+└── projects/             # 子项目静态副本
+```
+
+## 本地预览
+
+```bash
+python3 -m http.server 8000
+# 打开 http://127.0.0.1:8000
+```
+
+## 外部数据与降级
+
+| 数据 | 来源 | 兜底 |
+| --- | --- | --- |
+| 项目列表 | GitHub 公开 API | `data/repos.json` |
+| 贡献热力图 | `github-contributions-api.jogruber.de` | `data/contributions.json` |
+| 每日一图 | `api.xygeng.cn/bing/` | Bing 图 / `assets/daily-fallback.svg` |
+| 在线音乐 | Meting 开源 API | `music/tracks.json` |
 
 更新仓库快照：
 
 ```bash
-gh api 'users/xupy6/repos?per_page=100' --jq '[.[] | {name,full_name,html_url,description,language,stargazers_count,pushed_at,fork,archived,topics}]' > data/repos.json
+gh api 'users/xupy6/repos?per_page=100' \
+  --jq '[.[] | {name,full_name,html_url,description,language,stargazers_count,pushed_at,fork,archived,topics}]' \
+  > data/repos.json
 ```
-- `blog.html` / `blog.js`：博客页面与 Markdown 渲染
-- `blogs/*.md`：博客文章
-- `projects/autofin/`：从 GitHub 仓库 `xupy6/AutoFin` 的 Flask 前端模板同步出的静态托管副本
-- `projects/relation-slice/`：Relation Slice 前端构建产物
-
-## 发布
-
-仓库名为 `xupy6.github.io`，GitHub Pages 会把默认分支根目录发布为个人站点。
 
 ## 写博客
 
-在 `blogs/` 目录中新建 Markdown 文件，例如 `2026-08-28-agent-note.md`，提交并推送后访问：
+1. 在 `blogs/` 新建 Markdown，文件名带日期，例如 `2026-12-05-chatroom.md`。
+2. 头部 front matter：
 
-- https://xupy6.github.io/blog.html
+```markdown
+---
+title: 标题
+date: 2026-12-05
+summary: 一句话摘要
+tags: Agent, 工程
+---
+```
 
-博客页面会自动读取 GitHub 仓库中的 `blogs/*.md` 文件，不需要手动维护文章列表。
+3. 在 `blogs/index.json` 里补一条索引，或由后台系统自动重建。
+4. 提交并推送。
 
-## 项目预览
+## 发布
 
-- AutoFin：https://xupy6.github.io/projects/autofin/
-- Relation Slice：https://xupy6.github.io/projects/relation-slice/
+仓库名为 `xupy6.github.io`，GitHub Pages 会把默认分支根目录直接发布为站点。推送到 `main` 即上线，通常 1 分钟内生效。
 
-GitHub Pages 只能托管静态前端。Relation Slice 的真实上传分析、赛博克隆、DeepSeek 调用，以及 AutoFin 的 Socket.IO / Flask API 功能，仍需要分别启动对应项目的后端服务。
+## 许可
+
+内容（文章、图片）版权归作者所有；代码部分可参考，转载请注明来源。
